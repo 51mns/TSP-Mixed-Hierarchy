@@ -1,10 +1,14 @@
 # A sharp four-thirds bound for mixed critical hierarchies in metric TSP
 
-**AIMath Project · v1.0.0 · 12 December 2026**
+**Preprint · v1.0.0 · 12 December 2026 · Not peer reviewed**
 
 [Paper (PDF)](paper/tsp.pdf) · [LaTeX](paper/tsp.tex) · [Frozen release](https://github.com/51mns/TSP-Mixed-Hierarchy/releases/tag/v1.0.0) · [Reproduction](REPLAY.md) · [Review and limitations](REVIEW.md)
 
-The input is a symmetric metric and a **supplied half-integral feasible subtour point** $x$. Replace each pair $uv$ by $2x_{uv}$ labelled copies. In this four-regular graph a critical shore has four outgoing copies and crosses no other such tight cut. Root the family at one vertex. For every nonleaf, contract each child and the exterior to a block and drop loops. We require a doubled cycle or a simple $K_5$ at every quotient, in arbitrary order and depth.
+For rational metric costs $c$ and a **supplied half-integral feasible subtour point** $x$ satisfying the mixed condition, a deterministic polynomial-time algorithm returns a tour of cost at most $\frac{4}{3}c^\top x$.
+
+## Mixed condition
+
+Start from the supplied point $x$. Replace each pair $uv$ by $2x_{uv}$ labelled copies. In this four-regular graph a critical shore has four outgoing copies and crosses no other such tight cut. Root the family at one vertex. For every nonleaf, contract each child and the exterior to a block and drop loops. We require a doubled cycle or a simple $K_5$ at every quotient, in arbitrary order and depth.
 
 ## Three results
 
@@ -42,10 +46,12 @@ On [the 35-vertex member](evidence/sharp35-comparison.json) these two minima are
 - [MixedTheorem.lean](MixedTheorem.lean) concludes the fixed 65-module proof of the distribution and existential bounds. The conventional TSP statements here use at least three vertices.
 - The 16 additional algorithm modules include [Compressed.lean](lean/Compressed.lean) and [AllMasks.lean](lean/AllMasks.lean). They prove the eight-mask equations, their attained minimum on the restricted family and the tour guarantee.
 - Six further Lean modules prove parts of the sharpness argument. The [scope table](REVIEW.md#formal-boundary) separates formal statements, the all-parameter mathematical proof and finite checks. The full lower-bound construction, width-six algorithm and Python code have no end-to-end Lean verification.
-- The research scope is frozen at v1.0.0. The results do not settle the unrestricted metric TSP conjecture. Independent AI checks have been performed. No external human peer review or priority determination is claimed.
+- The results apply to the mixed class. The unrestricted metric TSP conjecture and priority questions remain open here.
 
 ## Related work
 
 The paper develops the [cycle-cut approach of Jin, Klein and Williamson](https://arxiv.org/abs/2211.04639v2). Earlier work already treats [$K_5$ in half-integral rounding](https://doi.org/10.1007/s10107-024-02065-4) and gives [three-path lower bounds](https://arxiv.org/abs/1104.3090). The [comparison and source notes](REVIEW.md#comparison-with-prior-work) explain which claims follow from earlier results and which combination is proved here.
 
-Research direction and oversight by **なしみるく (Nashimiruku)**. AI assistance included proofs, code, independent checks and writing. See [provenance](SOURCE-PROVENANCE.md), [license scope](LICENSE-SCOPE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+## Sources and attribution
+
+[Provenance and acknowledgements](SOURCE-PROVENANCE.md) · [License scope](LICENSE-SCOPE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [AIMath Research](https://github.com/51mns/AIMath-Research)
