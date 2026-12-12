@@ -57,6 +57,17 @@ def test():
     except ValueError as exc:
         assert "unsupported" in str(exc)
     else: raise AssertionError("accepted an unsupported quotient")
-    print("Unsupported quotient rejected.")
+    # K4,4 is feasible and has no width-six binary refinement.
+    edges=[(i,j) for i in range(4) for j in range(4,8)]
+    assert len(cuts(8,edges)) == 8
+    for size in (3,4):
+        assert min(sum((i in s) != (j in s) for i,j in edges)
+                   for s in combinations(range(8),size)) == 8
+    try:
+        solve(8,edges,[[int(i!=j) for i in range(8)] for j in range(8)])
+    except ValueError as exc:
+        assert "unsupported" in str(exc)
+    else: raise AssertionError("accepted K4,4")
+    print("Unsupported quotients rejected: octahedron and K4,4.")
 
 if __name__=="__main__": test()

@@ -21,7 +21,7 @@ pdflatex -halt-on-error tsp.tex
 - [k5.txt](k5.txt) expands the 243 certificates in the project's [K5Data.lean](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/K5Data.lean). [check_k5.py](check_k5.py) verifies their 2,148 weighted terms with integer arithmetic.
 - [instance.txt](instance.txt) contains a vertex count and number of support pairs followed by rows `u v copies`. For this example alone, the costs are 3 minus the copy count off the diagonal. The data match the [source example](https://github.com/51mns/TSP-Mixed-Hierarchy/tree/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/witness).
 - [support_dp.py](support_dp.py) outputs the solution for root 0. Compare [tour.json](tour.json). The LP value is 33, the minimum on the support and the shortcut tour both cost 34, and integrality plus LP uniqueness prove tour optimality.
-- [test_dp.py](test_dp.py) checks every root, 16 small cases against exhaustive search and rejection of an unsupported quotient. The cut enumeration is deliberately simple and polynomial, with high worst-case running time.
+- [test_dp.py](test_dp.py) checks every root, 16 small cases against exhaustive search and rejection of the octahedron and K4,4. The cut enumeration is deliberately simple and polynomial, with high worst-case running time.
 
 ## Another instance
 

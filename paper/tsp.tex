@@ -184,7 +184,7 @@ Some positive outcome has cost no larger. Traverse its Euler circuit and keep th
 \section{Deterministic extraction on the support}\label{extraction}
 \subsection{Constructing a decomposition}
 \begin{lemma}\label{width}
-One can recognize the mixed condition in deterministic polynomial time and construct a rooted binary tree with leaves $V$ such that the vertex set below every node has at most six boundary IDs.
+One can test the mixed condition at a given root in deterministic polynomial time. If it holds, one can construct in deterministic polynomial time a rooted binary tree with leaves $V$ such that the vertex set below every node has at most six boundary IDs.
 \end{lemma}
 \begin{proof}
 Validate the input and form $G$. Three-edge deletion tests suffice to exclude a smaller cut, since any smaller deletion can be padded to three IDs. Enumerate all four-element subsets of $E$ and record the bipartition whenever deletion disconnects the graph. There are exactly two resulting components in that case. Each has at least four incident cut edges and the sum over components is at most eight. All four removed IDs therefore cross the bipartition. Conversely deleting a tight cut finds it.
@@ -195,6 +195,16 @@ For a doubled cycle join the children successively in the order of the chain lef
 
 There are $O(n^4)$ candidate deletions, each test taking $O(n)$ graph operations. Even a direct pairwise crossing filter costs only $O(n^9)$ elementary operations using length-$n$ indicator vectors. The laminar family has linear size because every internal set has at least two children. All subsequent refinements take polynomial time.
 \end{proof}
+
+\paragraph{Why the hypothesis matters.}
+On $K_{4,4}$, setting $x_e=1/2$ on the support is feasible. A set of
+$k$ vertices cuts at least $4k-2\lfloor k^2/4\rfloor$ IDs, by counting
+the maximum possible number of internal edges. In particular sets of
+size three or four cut at least eight. In every binary tree on eight
+leaves a minimal subtree with at least three leaves has three or four,
+since each of its children has at most two. Thus such a tree cannot have
+width six here. The only tight cuts isolate a vertex, so the top quotient
+is $K_{4,4}$, which fails the mixed condition.
 
 \subsection{States, cost and connectivity}
 For a binary node with leaf set $S$, let $I(S)$ consist of IDs with both ends in $S$, and $B(S)=\cut(S)$. A partial assignment gives each ID in $I(S)\cup B(S)$ multiplicity $0,1,2$. Require positive even degree at every vertex of $S$, counting the boundary multiplicities. In the graph on all of $S$ formed by positive \emph{internal} IDs, including isolated vertices, require each component to meet at least one positive boundary ID if $S\ne V$. At $V$ require exactly one component.
