@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "title": "A 4/3 tour bound for mixed doubled-cycle and K5 hierarchies",
+  "status": "public_research_artifact",
+  "lean": {
+    "version": "4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "project_modules": 65
+  },
+  "files": [
+    {
+      "path": "CostBridge.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c085fc3eb36894f8e32eb8f8d2c6709d7ed58628c97624b2e9a72463ffc25881",
+      "bytes": 11288
+    },
+    {
+      "path": "CriticalCuts.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "95ae4784ad288c1758cf294674aa07a6f103fe43db4731a734ec54cfe9b49d63",
+      "bytes": 13936
+    },
+    {
+      "path": "CriticalDistribution.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "82163aa9e5c31a21136389736359214e178a66b63753b28266b8430853271b78",
+      "bytes": 3404
+    },
+    {
+      "path": "CriticalHierarchy.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "ffe5cd643ce77f152b290f0af182e98f36a01956c92638479ad7fcaf11c74c96",
+      "bytes": 7325
+    },
+    {
+      "path": "CriticalOrder.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "445ecbfdbb80afd3db489ead4ed4f064a89e28911f63f3f3a7e744600d5841c5",
+      "bytes": 4567
+    },
+    {
+      "path": "CycleClassLaw.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "83ab009dc320be3d062fa0e347c45e8b568df0d5338f0e07451d2a251b7e89c5",
+      "bytes": 2598
+    },
+    {
+      "path": "CycleClassProjection.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "500cecc36b1e786f6b04c59d18bd2f873e3192e573153ca785e0c44a8dc86c80",
+      "bytes": 6285
+    },
+    {
+      "path": "CycleEdgeBudget.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "aebeebb492b3bde829470ce122bfbc36682f5c75e64f87b70db9b89a6568cc81",
+      "bytes": 6079
+    },
+    {
+      "path": "CycleExactFlow.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "ca7a56572354b258bc837d350df32a538389e8d6171859e6c62c933ece41b088",
+      "bytes": 3731
+    },
+    {
+      "path": "CycleGraphMask.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "af1e5ae3883789c1e3c5ef627fc2e0ad0e8e1ccff5b4c5207bc54cfe9723931a",
+      "bytes": 7559
+    },
+    {
+      "path": "CycleGraphPorts.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c50a39d44c9190f1589bea9265825f58d965cd0fc696529356e799bd9f3eff1b",
+      "bytes": 8600
+    },
+    {
+      "path": "CycleGraphTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "64f7deb68dda08444feb156c266cdd88c41d37f57c7ac0753235c4d4c41c2415",
+      "bytes": 4840
+    },
+    {
+      "path": "CycleInputMixture.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c22eae0e958d8b1d85bf21e69087b6e755147ff6dd195e762c8752ee59668ca3",
+      "bytes": 3080
+    },
+    {
+      "path": "CycleKernelLaw.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "7235d49885527a5d254d248fbdd5c2e29fda14071da534aba74f3ddb53b6ec80",
+      "bytes": 1485
+    },
+    {
+      "path": "CycleKernelTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "12719c95e29b137cc98d881bded7b306df2f5990cf545b644fe7b62f1d682311",
+      "bytes": 3186
+    },
+    {
+      "path": "CycleLocal.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "b4a7c01bee612e2d109cc8b22e61c04adf1d2fc90fd1b595c68361b19ef314f4",
+      "bytes": 34357
+    },
+    {
+      "path": "CycleMaskBalance.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "d281a779f7276db6d68a302cb5bbe0642880093aec541fc9e2ae5cba9cd28035",
+      "bytes": 4336
+    },
+    {
+      "path": "CycleOutcomeGraph.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "8d4dcea167d644bf1734d5a4730233572c7100c7b5e7491f73b6e5007e7a13d3",
+      "bytes": 4872
+    },
+    {
+      "path": "CyclePathChart.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "ed0c8e9377e8110733888eae6dcd8f1913feae2bd05e153d2816c450fbe0f8eb",
+      "bytes": 21144
+    },
+    {
+      "path": "CycleQuotient.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "783b281cf6042010ccc35497630f48c3963de7843b0fd0a0d990a88dce2d4cf7",
+      "bytes": 10619
+    },
+    {
+      "path": "CycleRateSelection.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "a0d6dcb8695b034d2124a696525fb54a12f249f1bca5e15645ab6e2b3102d92b",
+      "bytes": 4613
+    },
+    {
+      "path": "CycleTrackPairs.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "640751078a1e5fb5a06b1326497e52bb40fe61c02fb217c6e8e4bc547261f0b0",
+      "bytes": 7864
+    },
+    {
+      "path": "CycleTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "23827e0bf8318f5b73c8448954eba632b81460b95f30a0b9f7f269bec01d09c2",
+      "bytes": 13855
+    },
+    {
+      "path": "CycleVertexTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "9189a53b931b8f51a79693fda4efa5c69ccf0f27d1f4441c959dcd19b524b32c",
+      "bytes": 1967
+    },
+    {
+      "path": "DegreeParity.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c2ab60dded4032eab404680fb5a6f8005c3d90241c7085ed60aa52053fd7b7c6",
+      "bytes": 3989
+    },
+    {
+      "path": "DistributionTour.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "4606fbca7a55d5aed1d5d8a34cde06c625a3c4c2fe62e25de7491d0a59377e77",
+      "bytes": 4162
+    },
+    {
+      "path": "EulerExistence.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "2c51892db0a771214eae61e24fe0232d104a012028915f2624bf18f643ce40c3",
+      "bytes": 15486
+    },
+    {
+      "path": "EulerWalk.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "6942597fde21cd72e3f8b127ce7d90b7a6ed1e1924fb8daee337e94f22fb386d",
+      "bytes": 10989
+    },
+    {
+      "path": "FrontierGluing.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "4bf768fb7284247d11dbb71ec5a1086f20b19f8eec963dbe706512554057d8fc",
+      "bytes": 12764
+    },
+    {
+      "path": "GlobalDistribution.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "dd3339299aaa64ad3bb768c158f89bea4766aa0e7dbb4c2ece6ab7b0115bc709",
+      "bytes": 17328
+    },
+    {
+      "path": "Gluing.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "105596e3fd3d54096d14bc4c156472658c48506c3cf4f8c06f2adc9cebf547d6",
+      "bytes": 9145
+    },
+    {
+      "path": "GraphPortTransport.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "e074d675e5baab757256b1ad78efdc103970e20f616f1e57064d6ae8c891d2b4",
+      "bytes": 8001
+    },
+    {
+      "path": "GraphTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "87d902049801a3f9d693592d3864ac109d677d330329fd3f81747514f291cecb",
+      "bytes": 8893
+    },
+    {
+      "path": "HeldKarp.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "df8691bf34d4dd8039fa6a5b11bf51e789e45ecbed3d662437c2691a905679cd",
+      "bytes": 5371
+    },
+    {
+      "path": "Hierarchy.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "859f07ec3ddec724901aa2817e98119cc09793d1dcd52853235127d0381dfbda",
+      "bytes": 4467
+    },
+    {
+      "path": "HierarchySchedule.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "ebfa56e2588868550fb64fe9a4d7e247aae88bfd1329a598d7c8c84094fb27a5",
+      "bytes": 7973
+    },
+    {
+      "path": "K5ActualMask.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "e6e709560a412586fc2740a302821cff7d4c52a42efc46fd92c5b67b60e195a0",
+      "bytes": 6169
+    },
+    {
+      "path": "K5Certificate.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "01802f8bc531831d530f307075b1b3ea0cafe4c996703a31d3916bfbd7d59889",
+      "bytes": 5753
+    },
+    {
+      "path": "K5Data.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "e9b63830cba6467c892f19e61c250be6ff88162cfb1d026125472402824b12c2",
+      "bytes": 145677
+    },
+    {
+      "path": "K5GraphSupport.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "64b07d4af262c6d163f276808724f6fc772ec14dfd4d3630a603ecfe8c808ff8",
+      "bytes": 6179
+    },
+    {
+      "path": "K5GraphTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "e2fe2ad6b4fa4daf83cb56e94dd4ba321a2154200676ab8680c00d9144107973",
+      "bytes": 6599
+    },
+    {
+      "path": "K5Local.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "bfb3149b71e862d8c3c920f97a27261d1e6c740f2e1e07c5a4bb6ccda6426cbc",
+      "bytes": 30182
+    },
+    {
+      "path": "K5PortTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "0a77672a75489202e5781eee4218016360214871709e40aea20a4cd3dbbae89a",
+      "bytes": 2052
+    },
+    {
+      "path": "K5Quotient.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "9e10a63a177226a324d086068b64b3af6254ee151ae5dc07b3f68fab0ef1144c",
+      "bytes": 13216
+    },
+    {
+      "path": "K5RationalProjection.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "5e3cda521d3eddcb8c2c205ff47528ea6c25f36847c7c19a183e4940cab0415e",
+      "bytes": 3608
+    },
+    {
+      "path": "K5Rechart.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "bd71fd7f456713d7b1c6f73753479bf5c8fc982e9b52106bbd605dce60db0a5d",
+      "bytes": 4001
+    },
+    {
+      "path": "K5RootLaw.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "75a1cf6b5a2187241d729b48d1fddad22e03ea1175c1dc3d3c65f796da9bfef6",
+      "bytes": 5171
+    },
+    {
+      "path": "K5SemanticBits.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "a8119a617880ee7bbae14ef4c53321937d6d6961925cd0e50be31092c791be6a",
+      "bytes": 5050
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "kind": "license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0",
+      "kind": "license",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657
+    },
+    {
+      "path": "LICENSE-SCOPE.md",
+      "kind": "license",
+      "sha256": "81057e957699deb80b07648da5994360203ccc78c0dcfaed1defb1c8a99b7a55",
+      "bytes": 812
+    },
+    {
+      "path": "LocalPortTransport.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "d0398ca5678b96e5e447faf348d54ee838c0c6e34e809016aa5698dcd688b33c",
+      "bytes": 3705
+    },
+    {
+      "path": "LocalTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "447aa796bb2d60e97d3d85a24c2c9e9a795f6c23ca971e0bd2cb937ef40adb4f",
+      "bytes": 6155
+    },
+    {
+      "path": "MANUSCRIPT.md",
+      "kind": "research_manuscript",
+      "sha256": "94a3b268947c04fcc5bce07d13ff8f039b0e062c62280d21d99971b689ba0a14",
+      "bytes": 14547
+    },
+    {
+      "path": "MaskMixture.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "3654d2ed584371cc615115a7a6bffb618fe349a952db1111778800486b05c7e5",
+      "bytes": 7625
+    },
+    {
+      "path": "MaskTransport.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "b2c3dc8511851480ff809519a07ee653c57887320a7e4a4d21dce09a883b8428",
+      "bytes": 4371
+    },
+    {
+      "path": "MixedCharts.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "988d48c6a2f983c8218166cf7a338896d9c00f47b65534aa04934632e3ad7f28",
+      "bytes": 6450
+    },
+    {
+      "path": "MixedCycleTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c169013185e2fba26a132746c35b2a05a741c645b4965556393378a4f3ea1ad0",
+      "bytes": 4445
+    },
+    {
+      "path": "MixedHierarchy.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "a7409588e590bef90079986bcab87d364a06334bf6ebe2e0fec8f3aaa0738a55",
+      "bytes": 4462
+    },
+    {
+      "path": "MixedTheorem.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "b4d5b86ff0d94fe882f74d7f8a6c8887bdef52be0751978f77c666e27c74bf6d",
+      "bytes": 3164
+    },
+    {
+      "path": "NodeTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "7d5746ef71e4ba40cbf1a628325ed307fd65e131515ae6a30458c8b0c57b6d21",
+      "bytes": 9055
+    },
+    {
+      "path": "OutcomeTransfer.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c99d4713437ab14e3091b602b3c49437278123c208fe9301795bc8b7d01206d1",
+      "bytes": 2265
+    },
+    {
+      "path": "PortInvariant.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "8fc052c38fedae27917616bf8dc65b16bcf27f763389879d997ff255b9430e87",
+      "bytes": 3066
+    },
+    {
+      "path": "README.md",
+      "kind": "candidate_documentation",
+      "sha256": "371acaffdff025610f24d58b10a620db8e59b4feba99d126aa2fdb1d1e9987b4",
+      "bytes": 5759
+    },
+    {
+      "path": "REPLAY.md",
+      "kind": "candidate_documentation",
+      "sha256": "e35f37a90aeca9b6e9a8242458f5a5b88b54f5345121fc83a761fd06a16669a3",
+      "bytes": 1840
+    },
+    {
+      "path": "RecursiveGluing.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "5d63afa0e26a803742e053a76d4e174b9e804857fd28ea9b0fb4a1ade34cbd2d",
+      "bytes": 8942
+    },
+    {
+      "path": "RootDistribution.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "69b364b3cccef3f11d49f199914e6ca0a46d2a6ea9e1b1f547998cbf77f16b8f",
+      "bytes": 5677
+    },
+    {
+      "path": "SOURCE-PROVENANCE.md",
+      "kind": "candidate_documentation",
+      "sha256": "d7bdbc5b77d2fd41d8a6451da25e2365bb0cac84a2532c97005510dfd3521e06",
+      "bytes": 1382
+    },
+    {
+      "path": "ScheduleFromOrder.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "c1b7767b1757100ce05cb72c8c6742356d60540d2201593b7b59190944c38981",
+      "bytes": 8203
+    },
+    {
+      "path": "SelectedConnectivity.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "87e7575fabfdb7388df2ea956f3915ab5fddc81c82a5ed92065d5263d1c490bd",
+      "bytes": 3473
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "kind": "candidate_documentation",
+      "sha256": "295598c751f2f82e72b8168952f59c4a61c0c66fc8f0441b7fe3d7ba2dc96319",
+      "bytes": 818
+    },
+    {
+      "path": "TrackOrdering.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "cf6b1200d6dfaafd7abf78ecac38976d5eb7c8f02eed1c0829ec00e0511b62bf",
+      "bytes": 1682
+    },
+    {
+      "path": "TransferTransport.lean",
+      "kind": "frozen_lean_source",
+      "sha256": "abc7b7b536ab810690d737590fd85bbc66bd5407fae3bbfa1fed138955acfa8f",
+      "bytes": 7571
+    },
+    {
+      "path": "verify.sh",
+      "kind": "frozen_build_script",
+      "sha256": "51ba5a897f8207168cc8439410235763172013dc04454834f2fb3297844efa5e",
+      "bytes": 1817
+    },
+    {
+      "path": "witness/REPORT.md",
+      "kind": "candidate_documentation",
+      "sha256": "6b39701d562f5a67adcd33c5ba1167455cd5d2a38ce6c4840ad70e3f7f1050e6",
+      "bytes": 2751
+    },
+    {
+      "path": "witness/direct_cut_check.cpp",
+      "kind": "frozen_witness",
+      "sha256": "7a84117d022745d092ee2d4c086f9380be088f5d12155e4fed76ae536b31aa66",
+      "bytes": 758
+    },
+    {
+      "path": "witness/direct_cut_check.log",
+      "kind": "frozen_witness",
+      "sha256": "e392fda965db3eaed9c560deca715397cb98ceab0165aea1fce9a9f476583118",
+      "bytes": 214
+    },
+    {
+      "path": "witness/instance.json",
+      "kind": "frozen_witness",
+      "sha256": "9459fa9b652a1183c53d9f1d6cbc5b380e3e48f9222b591db6272c758bc93651",
+      "bytes": 61686
+    },
+    {
+      "path": "witness/instance.txt",
+      "kind": "frozen_witness",
+      "sha256": "6d21c209061e51f40a9c4a5cc1a41b970f67ac4d1c47cc89a49a12664d655cc6",
+      "bytes": 240
+    },
+    {
+      "path": "witness/verify_separation.py",
+      "kind": "frozen_witness",
+      "sha256": "5c55e3d11e4d6ec56685814ac6b084392f47f3e53abfdbeb10c89764511de692",
+      "bytes": 5504
+    }
+  ],
+  "checksum_file": "SHA256SUMS.txt",
+  "checksum_scope": "All other files, including PACKAGE-MANIFEST.json; excludes SHA256SUMS.txt itself."
+}

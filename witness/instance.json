@@ -1,0 +1,3367 @@
+{
+  "vertices": 22,
+  "support_edges": 33,
+  "edge_ids": 44,
+  "cycle_lengths": [
+    9,
+    13
+  ],
+  "rooted_cuts_checked": 2097151,
+  "mincut": 4,
+  "tight_cuts_per_root": 35,
+  "K5_per_root": 3,
+  "doubled_triangle_per_root": 11,
+  "HK": "33",
+  "unique_optimum_reason": "degree, matching upper bound, odd-cycle equations; see REPORT.md",
+  "roots": [
+    {
+      "root": 0,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194302,
+          "blocks": [
+            1,
+            8192,
+            4186110
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4186110,
+          "blocks": [
+            8193,
+            2050,
+            16388,
+            36864,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 1,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194301,
+          "blocks": [
+            2,
+            2048,
+            4192253
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4192253,
+          "blocks": [
+            2050,
+            8193,
+            16388,
+            36864,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 2,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194299,
+          "blocks": [
+            4,
+            16384,
+            4177915
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4177915,
+          "blocks": [
+            16388,
+            2050,
+            8193,
+            36864,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 3,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194295,
+          "blocks": [
+            8,
+            512,
+            4193783
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4193783,
+          "blocks": [
+            520,
+            63495,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 4,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194287,
+          "blocks": [
+            16,
+            65536,
+            4128751
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 4128751,
+          "blocks": [
+            65552,
+            520,
+            63495,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 5,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194271,
+          "blocks": [
+            32,
+            1048576,
+            3145695
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3145695,
+          "blocks": [
+            1048608,
+            261663,
+            262208,
+            524544,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 6,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194239,
+          "blocks": [
+            64,
+            262144,
+            3932095
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 3932095,
+          "blocks": [
+            262208,
+            261663,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 7,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194175,
+          "blocks": [
+            128,
+            2097023,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097023,
+          "blocks": [
+            2097280,
+            261663,
+            262208,
+            524544,
+            1048608
+          ],
+          "type": "K5"
+        }
+      ]
+    },
+    {
+      "root": 8,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4194047,
+          "blocks": [
+            256,
+            524288,
+            3669759
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3669759,
+          "blocks": [
+            524544,
+            261663,
+            262208,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 9,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 4193791,
+          "blocks": [
+            512,
+            8,
+            4193783
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4193783,
+          "blocks": [
+            520,
+            63495,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 10,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4193279,
+          "blocks": [
+            1024,
+            131072,
+            4062207
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4062207,
+          "blocks": [
+            132096,
+            520,
+            63495,
+            65552,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 11,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4192255,
+          "blocks": [
+            2048,
+            2,
+            4192253
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4192253,
+          "blocks": [
+            2050,
+            8193,
+            16388,
+            36864,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 12,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4190207,
+          "blocks": [
+            4096,
+            32768,
+            4157439
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4157439,
+          "blocks": [
+            36864,
+            2050,
+            8193,
+            16388,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 13,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4186111,
+          "blocks": [
+            8192,
+            1,
+            4186110
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4186110,
+          "blocks": [
+            8193,
+            2050,
+            16388,
+            36864,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 14,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4177919,
+          "blocks": [
+            16384,
+            4,
+            4177915
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4177915,
+          "blocks": [
+            16388,
+            2050,
+            8193,
+            36864,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 15,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4161535,
+          "blocks": [
+            32768,
+            4096,
+            4157439
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4157439,
+          "blocks": [
+            36864,
+            2050,
+            8193,
+            16388,
+            4130808
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 4130808,
+          "blocks": [
+            63495,
+            520,
+            65552,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 16,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 4128767,
+          "blocks": [
+            65536,
+            16,
+            4128751
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4128751,
+          "blocks": [
+            65552,
+            520,
+            63495,
+            132096,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 17,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4063231,
+          "blocks": [
+            131072,
+            1024,
+            4062207
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 4062207,
+          "blocks": [
+            132096,
+            520,
+            63495,
+            65552,
+            3932640
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 3932640,
+          "blocks": [
+            261663,
+            262208,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 18,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 3932159,
+          "blocks": [
+            262144,
+            64,
+            3932095
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3932095,
+          "blocks": [
+            262208,
+            261663,
+            524544,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 19,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3670015,
+          "blocks": [
+            524288,
+            256,
+            3669759
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3669759,
+          "blocks": [
+            524544,
+            261663,
+            262208,
+            1048608,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 20,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3145727,
+          "blocks": [
+            1048576,
+            32,
+            3145695
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 3145695,
+          "blocks": [
+            1048608,
+            261663,
+            262208,
+            524544,
+            2097280
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 2097280,
+          "blocks": [
+            2097023,
+            128,
+            2097152
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    },
+    {
+      "root": 21,
+      "K5": 3,
+      "doubled_triangle": 11,
+      "critical": 35,
+      "quotients": [
+        {
+          "cluster": 520,
+          "blocks": [
+            4193783,
+            8,
+            512
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2050,
+          "blocks": [
+            4192253,
+            2,
+            2048
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 8193,
+          "blocks": [
+            4186110,
+            1,
+            8192
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 16388,
+          "blocks": [
+            4177915,
+            4,
+            16384
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 36864,
+          "blocks": [
+            4157439,
+            4096,
+            32768
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 63495,
+          "blocks": [
+            4130808,
+            2050,
+            8193,
+            16388,
+            36864
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 65552,
+          "blocks": [
+            4128751,
+            16,
+            65536
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 132096,
+          "blocks": [
+            4062207,
+            1024,
+            131072
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 261663,
+          "blocks": [
+            3932640,
+            520,
+            63495,
+            65552,
+            132096
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 262208,
+          "blocks": [
+            3932095,
+            64,
+            262144
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 524544,
+          "blocks": [
+            3669759,
+            256,
+            524288
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 1048608,
+          "blocks": [
+            3145695,
+            32,
+            1048576
+          ],
+          "type": "doubled_triangle"
+        },
+        {
+          "cluster": 2097023,
+          "blocks": [
+            2097280,
+            261663,
+            262208,
+            524544,
+            1048608
+          ],
+          "type": "K5"
+        },
+        {
+          "cluster": 2097151,
+          "blocks": [
+            2097152,
+            128,
+            2097023
+          ],
+          "type": "doubled_triangle"
+        }
+      ]
+    }
+  ],
+  "core_trails": [
+    [
+      9,
+      11,
+      10,
+      7,
+      6,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      7,
+      8,
+      11,
+      12,
+      9,
+      10,
+      12,
+      6,
+      8,
+      2,
+      4,
+      1,
+      3
+    ]
+  ],
+  "cycles": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  ],
+  "matching": [
+    [
+      0,
+      13
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      20
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      8,
+      19
+    ],
+    [
+      10,
+      17
+    ],
+    [
+      12,
+      15
+    ]
+  ],
+  "edge_multiplicities": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      8,
+      1
+    ],
+    [
+      0,
+      13,
+      2
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      11,
+      2
+    ],
+    [
+      2,
+      3,
+      1
+    ],
+    [
+      2,
+      14,
+      2
+    ],
+    [
+      3,
+      4,
+      1
+    ],
+    [
+      3,
+      9,
+      2
+    ],
+    [
+      4,
+      5,
+      1
+    ],
+    [
+      4,
+      16,
+      2
+    ],
+    [
+      5,
+      6,
+      1
+    ],
+    [
+      5,
+      20,
+      2
+    ],
+    [
+      6,
+      7,
+      1
+    ],
+    [
+      6,
+      18,
+      2
+    ],
+    [
+      7,
+      8,
+      1
+    ],
+    [
+      7,
+      21,
+      2
+    ],
+    [
+      8,
+      19,
+      2
+    ],
+    [
+      9,
+      10,
+      1
+    ],
+    [
+      9,
+      21,
+      1
+    ],
+    [
+      10,
+      11,
+      1
+    ],
+    [
+      10,
+      17,
+      2
+    ],
+    [
+      11,
+      12,
+      1
+    ],
+    [
+      12,
+      13,
+      1
+    ],
+    [
+      12,
+      15,
+      2
+    ],
+    [
+      13,
+      14,
+      1
+    ],
+    [
+      14,
+      15,
+      1
+    ],
+    [
+      15,
+      16,
+      1
+    ],
+    [
+      16,
+      17,
+      1
+    ],
+    [
+      17,
+      18,
+      1
+    ],
+    [
+      18,
+      19,
+      1
+    ],
+    [
+      19,
+      20,
+      1
+    ],
+    [
+      20,
+      21,
+      1
+    ]
+  ]
+}
