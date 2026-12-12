@@ -47,9 +47,10 @@
 
 \newcommand{\HK}{\operatorname{HK}}
 \newcommand{\cut}{\delta}
-\heading{A four-thirds tour bound for mixed critical hierarchies}{A four-thirds tour bound for mixed\\ critical hierarchies in metric TSP}
+\newcommand{\OPT}{\operatorname{OPT}}
+\heading{A sharp four-thirds bound for mixed critical hierarchies in metric TSP}{A sharp four-thirds bound for mixed\\ critical hierarchies in metric TSP}
 \begin{summary}
-Consider a half-integral subtour point whose four-regular multigraph has only doubled cycles and simple $K_5$ graphs as quotients of its rooted critical-cut hierarchy. We construct a finite rational distribution on connected spanning even multigraphs with expected usage at most $2/3$ per edge copy. A table of 243 small integer certificates handles $K_5$. We then give a deterministic polynomial-time algorithm that takes the point and rational metric as input. A binary refinement has at most six edge copies across every cut, so a dynamic program can optimize directly over the support. The resulting tour costs at most $4/3$ times the given point, and hence at most $4/3$ times the subtour optimum when the point is optimal. A 22-vertex example has a unique optimum of value 33, support size 33 and tour optimum 34.
+We study half-integral subtour points whose critical-cut quotients are doubled cycles or simple $K_5$ graphs in arbitrary order and depth. A common law on four boundary edges and 243 integer certificates for $K_5$ give a distribution on connected spanning even multigraphs. Each labelled edge copy has expected multiplicity at most $2/3$. From a supplied point $x$ and a rational metric $c$, a deterministic polynomial-time algorithm returns a tour of cost at most $\tfrac43 c\cdot x$. We give two implementations. One optimizes over the support with edge boundary at most six. A second uses eight parity masks and a stronger connectivity requirement. Finally we construct metrics whose unique subtour optimum has exactly three $K_5$ quotients for every root and whose tour-to-LP ratios tend to $4/3$. Thus the bound remains sharp even when no choice of optimum or root removes all $K_5$ quotients.
 \end{summary}
 \keywords{Metric TSP, subtour relaxation, critical cuts, half-integrality, dynamic programming}
 
@@ -59,7 +60,7 @@ For a finite vertex set $V$, $n=|V|\ge3$, let $c$ be a symmetric nonnegative cos
  y(\cut(v))=2\quad(v\in V),\qquad
  y(\cut(S))\ge2\quad(\varnothing\ne S\subsetneq V).
 \]
-Here $\cut(S)$ denotes the cut of $S$, and $\cut(v)=\cut(\{v\})$. The two-vertex cut gives $4-2y_{uv}\ge2$, so the usual unit bounds follow. A Hamiltonian tour is feasible.
+Here $\cut(S)$ denotes the cut of $S$, and $\cut(v)=\cut(\{v\})$. The two-vertex cut gives $4-2y_{uv}\ge2$, so the usual unit bounds follow. A tour is feasible. Let $\OPT(c)$ denote the minimum Hamiltonian tour cost.
 
 Represent a half-integral feasible $x$ by a loopless multigraph $G=(V,E)$ having $2x_{uv}$ distinct edge IDs between $u$ and $v$. Then $|E|=2n$, $G$ is four-regular and every proper nonempty cut has at least four IDs. Conversely these conditions give a feasible point by halving the multiplicities. Below, cuts of $G$ count IDs. For $e=uv$ put $c_e=c_{uv}$.
 
@@ -69,17 +70,26 @@ A proper nonempty set is \emph{tight} if its cut has size four. Sets cross if th
 Under the mixed condition there is a finite rational law on $m\in\{0,1,2\}^E$ such that every positive-probability outcome is connected, spanning and even, and $\E[m_e]\le2/3$ for every ID.
 \end{theorem}
 \begin{theorem}[Deterministic extraction]\label{algo}
-Given a half-integral feasible $x$ and rational metric $c$, one can recognize the mixed condition at a supplied root and, when it holds, deterministically find a tour $T$ in polynomial time with
-\[
- c(T)\le \tfrac43 c\cdot x.
-\]
-If $x$ is optimal then $c(T)\le\tfrac43\HK(c)$. One may try all roots within the same polynomial-time guarantee.
+Given a half-integral feasible $x$ and rational metric $c$, we can recognize the mixed condition at any supplied root in polynomial time. When it holds, we can deterministically find a tour of cost at most $\tfrac43 c\cdot x$ in polynomial time. For optimal $x$ this is $\tfrac43\HK(c)$.
 \end{theorem}
 
-The distribution bound also gives existence for real costs. The algorithm requires the qualifying point as input. Finding an optimum of this structure when several subtour optima exist is a separate problem.
+\begin{theorem}[Sharpness with unavoidable five-block quotients]\label{sharp}
+For every integer $k\ge4$ there is an integer metric $c_k$ on $n=3k+23$ vertices. Its unique subtour optimum is half-integral with $n+14$ positive pairs. At every root its critical hierarchy has exactly three simple $K_5$ quotients and all other quotients are doubled cycles. Moreover
+\[
+ H_k=\HK(c_k)=n(3k+4)+33,\qquad
+ O_k=\OPT(c_k)=n(4k+3)+34 .
+\]
+Consequently the supremum of $\OPT/\HK$ on this subclass, for positive LP value, is $4/3$.
+\end{theorem}
+
+The distribution gives a tour bound even for real costs by linearity of expectation. Theorem~\ref{algo} takes the qualifying point as input. We do not find a qualifying LP optimum among several optima. Sharpness concerns the LP gap. The algorithm's approximation ratio relative to $\OPT$ could be smaller.
 
 \paragraph{Relation to prior work.}
-Jin, Klein and Williamson \cite{JKW} obtain a randomized $4/3$ algorithm on half-integral cycle-cut inputs. We use their perspective of controlling a law on four-edge boundaries. The local task here is to support both cycle and $K_5$ quotients with the same family of laws. Gupta et al.\ \cite{G} already examine $K_5$ in their rounding for a wider half-integral class. Villa et al.\ \cite{V} obtain the four-thirds bound from an optimum with at most $n+8$ support pairs. Section \ref{instance} separates our sufficient condition from both the all-cycle and this sparse-support hypothesis. The exact optimization step belongs to the general family of connectivity dynamic programs for TSP on bounded-width graphs, as in \cite[Appendix D]{Le}. Here the edge boundary and its bound arise directly from the quotient structure.
+Jin, Klein and Williamson \cite{JKW} give a randomized $4/3$ algorithm for all-cycle hierarchies. We use their four-port patterns and conditional composition. With the class ordering below, our region of masses is the intersection of their region \cite[Definition 10, preprint]{JKW} and its image under interchange of the first two coordinates. Gupta et al.\ \cite[Section 6]{G} already treat $K_5$ in rounding for a larger half-integral class. The issue here is to preserve one region through either quotient with the same $2/3$ budget. Connectivity states on bounded-width graphs are standard, for example in \cite[Appendix D]{Le}. We obtain the width directly from the quotients and also give a smaller optimization with a different feasible set.
+
+Villa et al.\ \cite{V} give a sufficient condition of at most $n+8$ positive pairs in an optimal solution. For half-integral points, Wang \cite[Theorem 7.7]{Wang} reports a three-multigraph covering result through $n+11$, and Fischetti \cite{Fis} gives separate certificates through $n+10$. Section~\ref{instance} separates the mixed condition from the all-cycle and $n+8$ conditions. Its example is within Wang's stated range. The family of Theorem~\ref{sharp} exceeds all three size thresholds. These comparisons use the cited versions and make no claim of priority.
+
+The two-triangle, three-path obstruction is classical \cite[Fig.~1]{BB} and \cite[Section~2 and Fig.~5]{MS}. It already yields ratios tending to $4/3$. We join it to the 22-vertex instance and prove exact costs, uniqueness over the full real LP and persistence of the three $K_5$ quotients together. Other gluing arguments, such as \cite{HN}, combine distributions across proper three-edge cuts. The splice here defines a metric and controls the equality cases of its lower bound.
 
 \section{Four ports and their probability law}
 All rooted critical sets are laminar, since the root lies outside their union. They include every nonroot singleton and $V\setminus\{r\}$. Thus children partition their parent. Each ID away from $r$ belongs to the unique lowest critical set placing its endpoints in different children. We assign its multiplicity exactly there.
@@ -238,6 +248,46 @@ Lemma \ref{width} bounds the number of states per node by $3^6 B_6$, where $B_6=
 By Theorem \ref{dist} and \eqref{budget}, the final minimum in Lemma \ref{opt} is finite and at most $\tfrac43 c\cdot x$. Following the stored pairs recovers the chosen multiplicities. Euler traversal and shortcutting complete the algorithm. The Held--Karp assertion follows by substituting $c\cdot x=\HK(c)$.
 \end{proof}
 
+\subsection{An alternative with eight masks}\label{eight}
+Return to the original critical tree. Let $\mathcal A_r$ consist of multiplicities in $\{0,1,2\}^E$ satisfying three requirements.
+\begin{enumerate}
+\item The root uses exactly two distinct incident IDs once each.
+\item Every vertex has even degree.
+\item At every internal critical set $S$, the positive IDs between children connect all its children.
+\end{enumerate}
+The last requirement gives connectivity within each set by induction, and the first connects the root. Hence $\mathcal A_r$ is contained in the feasible family of Lemma~\ref{opt}. The proof of Theorem~\ref{dist} puts all its positive outcomes in $\mathcal A_r$. This extra information is essential to the smaller optimization.
+
+\begin{proposition}[Parity extraction]\label{mask}
+One can minimize cost on $\mathcal A_r$ using eight entries per critical set and four link states on any doubled cycle. After the quotient and port lists have been prepared, the calculation uses $O(n)$ cost operations and produces a tour satisfying Theorem~\ref{algo}.
+\end{proposition}
+\begin{proof}
+Fix the actual multiplicities at the four ports of $S$ and denote their parity mask by $M$. Define $D_S(M)$ to be the minimum internal cost making the degrees in $S$ even and connecting the children at every quotient in the subtree. Changing any port by two preserves these conditions and all internal costs. In particular a child never needs to know which even port is doubled. The actual multiplicities chosen by the parent are retained during reconstruction. Summing degrees over $S$ forces even mask weight, giving $1+6+1=8$ states. At a singleton every such entry is zero.
+
+Let $J_S$ be the interchild IDs. An assignment $o$ on $J_S$ and the incoming mask induce a mask $M_C$ at each child $C$ by matching actual IDs. Keep assignments connecting the children and making all child masks even. Then
+\[
+ D_S(M)=\min_o\left(\sum_{e\in J_S}c_e o_e+\sum_C D_C(M_C)\right).
+\]
+Restriction gives one inequality. For the other, combine minimizing child solutions with the chosen interchild assignment. Each child has exactly the prescribed parities, and all internal IDs belong to precisely one of $J_S$ and the child interiors. Thus connectivity, parity and cost compose. Every row is finite. For example, apply Lemma~\ref{local} to the average of $A,B,C$, which gives positive probability to all eight even masks, and complete the child rows inductively.
+
+For $K_5$ there are at most $3^6$ assignments to test per mask. For a doubled cycle with $k$ children let $p_0,p_k$ be the exterior two-bit states. Each internal link must be nonempty. For costs $u_i,v_i$ of the two IDs its cheapest realization of parity $p$ has cost
+\[
+ \begin{array}{c|cccc}
+ p&00&10&01&11\\ \hline
+ g_i(p)&2\min(u_i,v_i)&u_i&v_i&u_i+v_i .
+ \end{array}
+\]
+Indeed $00$ must double an ID, and any superfluous pair can be removed at nonnegative costs. Put $g_k=0$ since the exterior is already charged. Let $f_i(a,b)$ be child $i$'s cost for the mask read from adjacent states $a,b$, with value $+\infty$ for odd weight. Start $L_0(p_0)=0$ with all other entries infinite. For $1\le i\le k$ compute
+\[
+ L_i(b)=g_i(b)+\min_{a\in\{00,01,10,11\}}\{L_{i-1}(a)+f_i(a,b)\}.
+\]
+This enumerates all possible consecutive link parities. Taking $L_k(p_k)$ gives exactly the required entry, with both exterior links unpaid.
+
+At the top, minimize over the six choices of root IDs, adding their costs once. Stored choices reconstruct a minimizer. The sum of child counts is linear and the bit bound from Theorem~\ref{algo} applies. Since the law is supported on $\mathcal A_r$, the computed minimum is at most the mean in \eqref{budget}. Shortcutting finishes the proof.
+\end{proof}
+
+\paragraph{What the two minima measure.}
+The width-six algorithm can reconnect separate components outside a critical set. The eight-mask algorithm connects each set internally and also restricts the root. On the 35-vertex metric $c_4$ of Theorem~\ref{sharp}, the respective minimum costs before shortcutting differ strictly at every root (Section~\ref{checks}). The two minima alone do not order the costs after shortcutting.
+
 \section{A 22-vertex instance}\label{instance}
 Use vertices $0,\ldots,21$. Take the cycles $(0,1,\ldots,8)$ and $(9,10,\ldots,21)$ once each and double every edge of the matching $M$ joining $0,\ldots,8$, respectively, to
 \[
@@ -245,54 +295,204 @@ Use vertices $0,\ldots,21$. Take the cycles $(0,1,\ldots,8)$ and $(9,10,\ldots,2
 \]
 and containing $\{10,17\},\{12,15\}$. Use cost one on the matching, two on the cycles and three on all other distinct pairs $Z$. Two distinct unit edges cannot meet, which proves the triangle inequality.
 
-The cut enumeration of Lemma \ref{width} finds no cut below four and 35 unoriented tight cuts. For each of the 22 roots the quotient counts are three $K_5$ and eleven doubled triangles. The input and all-root checks are included in \code{instance.txt} and \code{test\_dp.py}. The source example in \cite{source} also gives a direct vertex-subset check. There are 44 labelled IDs but only 33 support pairs.
+The cut enumeration of Lemma~\ref{width} gives minimum cut four and 35 unoriented tight cuts. For each root there are three $K_5$ quotients and eleven doubled triangles. We give an explicit reduction in Section~\ref{splice} and supply the full cut list in the artifact. There are 44 labelled IDs but just 33 positive pairs.
 
-For any feasible point $y$, the degree equations give $\sum y_e=22$. Thus
+For a feasible $y$ the degree equations give $\sum_e y_e=22$. Writing $c_W$ for this metric,
 \[
- c\cdot y=44-y(M)+y(Z)\ge44-11=33.
+ c_W\cdot y=44-y(M)+y(Z)\ge44-11=33.
 \]
-The half-copy point attains this bound. Equality forces every matching coordinate to be one and every off-support coordinate to vanish. The two remaining coordinates at each vertex sum to one. Both cycles are odd, forcing all their entries to equal $1/2$. Hence the optimum is unique. It fails the all-cycle criterion for every root, and $33>22+8$ excludes the sparse-support hypothesis even after optimizing over the choice of optimum.
+The half-copy point attains this bound. Equality forces every matching coordinate to be one and every off-support coordinate to vanish. The two remaining coordinates at each vertex sum to one. Both cycles are odd, forcing all their entries to equal $1/2$. Thus no optimal point has an all-cycle hierarchy or at most $n+8$ positive pairs. The count $33=22+11$ also explains the overlap with \cite{Wang}.
 
-For root zero the algorithm returns the following tour, split across two lines for readability.
+The eight-mask implementation at root zero gives the following tour, denoted by $T_W$.
 \[
  \begin{gathered}
- 0,1,11,10,17,18,6,7,21,9,3,2,\\
- 14,13,12,15,16,4,5,20,19,8,0 .
+ 0,13,12,15,14,2,3,9,21,7,6,18,\\
+ 19,8,20,5,4,16,17,10,11,1,0 .
  \end{gathered}
 \]
-It costs 34. Every tour has integral cost and none can cost 33, because its incidence vector would be the unique, fractional LP optimum. Thus the tour is optimal for this example. This separation of hypotheses gives no lower bound near four thirds.
+Its cost is 34. Every tour has integral cost and none can cost 33, since that would make its incidence vector equal to a unique fractional optimum. Hence $\OPT(c_W)=34$. The ratio $34/33$ illustrates the scope of the hypotheses. For sharpness we use this instance as a fixed part of a larger graph.
 
-\section{Verification and limits}
-\paragraph{Computational interface.}
-The accompanying \code{support\_dp.py} accepts a list of endpoint pairs
-with repeated entries for parallel IDs. The ID is its zero-based list
-position. Supply the matrix on the complete vertex set using integers
-or exact fractions. The routine \code{solve(n, edges, cost, root)}
-checks the metric, degree and cut assumptions and rejects unsupported
-quotients. The returned data include the ID multiplicities, an Euler walk,
-the shortcut tour and the two costs. The file \code{tour.json} gives the
-full output for root zero. A client with an LP solution must first convert
-each coordinate to its exact number of copies. A floating-point value near
-a half-integer does not certify that condition.
+\section{Keeping the five-block quotients}\label{structure}
+We use a reduction criterion both to certify the construction and to explain the alternative recognizer. A reduction contracts a set avoiding the root that induces either two vertices joined by exactly two IDs or a simple $K_4$. It retains the four outgoing IDs. A complete sequence ends with two vertices joined by four IDs.
 
-\paragraph{Formal and finite checks.}
-The original 65 Lean modules in \cite{source} establish Theorem \ref{dist} and the existential tour and optimal-point inequalities. In \code{MixedTheorem.lean} these endpoints are \code{mixed\_spanning\_even}, \code{mixed\_four\_thirds\_halfCopy} and \code{mixed\_four\_thirds\_heldKarp}. We use $n\ge3$ for the conventional LP interpretation.
+\begin{lemma}[Reduction criterion]\label{reduce}
+A loopless four-regular multigraph with at least three vertices has minimum cut four and a mixed hierarchy at a fixed root if and only if it admits a complete sequence. On such a graph any succession of available reductions can be completed. The number of $K_4$ reductions equals the number of $K_5$ quotients.
+\end{lemma}
+\begin{proof}
+All shores here avoid the root. In a mixed hierarchy consider a nonsingleton tight shore and its least critical superset $P$. Each child of $P$ is critical, so it cannot cross the shore or contain it. The shore is a union of children. For a $K_5$ quotient the boundary of $j$ children has size $j(5-j)$, so the union must include all four. For a cycle, each interval of included children in the chain contributes four boundary IDs. Hence the tight shores are precisely the tree nodes and all intervals of consecutive children at cycle nodes. This list determines the critical nodes. Every proper interval of length at least two crosses a two-child interval straddling one of its ends, and no listed set crosses a tree node.
 
-The width proof, deterministic algorithm and implementation are additions to this paper. These additions have a mathematical proof here and Python regression tests, with no claim of Lean certification for them. Running \code{python3 check\_k5.py} checks the finite table. Running \code{python3 support\_dp.py} emits the witness solution in JSON. The test script checks all 22 roots and compares the optimum with exhaustive multiplicity search on 16 small input cases including rational and zero costs. These computations test the implementation. The general time and correctness arguments are in Section \ref{extraction}. No conclusion for unrestricted metric TSP or priority over all special classes is claimed.
+A deepest internal node supplies a reduction. Any available doubled pair is tight and consists of two consecutive singleton children of a cycle. A simple $K_4$ is tight and all its proper subsets of size two or three have cut six. Its four vertices must therefore be singleton children of the same quotient. A cycle interval of four such children would contain a doubled pair. Hence this is a $K_5$ node. Contraction keeps exactly the cuts not splitting the block, with unchanged sizes. In the list above it replaces a node by a leaf or shortens a chain by one, collapsing a two-child chain to a leaf. This proves the forward direction, including the count.
+
+For the converse reverse the reductions. The first expansion yields a simple $K_5$ or a doubled triangle. Assume inductively that all cuts have size at least four and the tight-shore list holds. Replace a nonroot vertex $v$ by a block $D$. Cuts taking all or none of $D$ are unchanged. A shore strictly inside $D$ has cut at least four, with equality just for singletons. For a shore $X$ meeting part of $D$ and also $U=X\setminus D\ne\varnothing$, let $d$ count old IDs from $U$ to the remainder outside $U\cup\{v\}$. The two old cuts of $U$ and $U\cup\{v\}$ sum to $2d+4\ge8$, giving $d\ge2$. A split $K_4$ adds at least three crossing IDs. Thus it creates no further tight shore, and $D$ becomes a new $K_5$ node.
+
+For a doubled pair $D=\{a,b\}$ with $a\in X$, $b\notin X$, let $i,j$ count external IDs from $a,b$ into $U$, respectively. The new cut has size
+\[
+ d+2+(2-i)+j=d+4-i+j\ge4.
+\]
+Equality requires and suffices for $d=2,\ i=2,\ j=0$. Then both old cuts are tight. Let $P$ be the old parent of the singleton $\{v\}$. The set $U\cup\{v\}$ cannot cross $P$ or strictly contain it, since in the latter case $U$ crosses $P$. Thus it lies in $P$. As $\{v\}$ is a direct child, both sets are unions of children of $P$.
+
+A $K_5$ cannot give tight unions of these two consecutive sizes. In a cycle both unions are intervals, with $U$ immediately to one side of $v$. The condition $i=2,\ j=0$ says that the two old links at $v$ were assigned intact to $a$ and $b$. When the links are assigned intact, replace $v$ in the chain by $a,b$ in the corresponding order. The extra tight shores are exactly the new intervals taking just one of the two and extending on its side, together with the singletons. If the links are split, or $P$ is a $K_5$, only the singletons are added below $D$, which forms a doubled triangle with its exterior. This restores the entire list and preserves every previous $K_5$ node. Induction proves the converse.
+\end{proof}
+
+\begin{lemma}[Rerooting]\label{root}
+Changing the root preserves the multiset of internal quotients, up to the choice of exterior block.
+\end{lemma}
+\begin{proof}
+Crossing of two splits means that all four intersections of sides are nonempty. Hence the unoriented critical splits are intrinsic. Attach the old root as a leaf above the top critical set and forget orientations. Each tree edge displays one critical split and these exhaust the splits. Orient the edges away from any other root leaf. Their far shores are exactly the new rooted critical sets, with inclusion giving their parent relation. At an internal node, the leaf sets of the branches obtained on removing it are unchanged. The interblock IDs therefore give the same quotient.
+\end{proof}
+
+\section{A sharp family with three unavoidable \texorpdfstring{$K_5$}{K5} quotients}\label{splice}
+
+\subsection{The three-path base}
+Fix $k\ge4$. On $N=3k+3$ vertices let $B$ consist of the two triangles $(0,1,2)$ and $(3k,3k+1,3k+2)$ joined by the paths
+\[
+ P_j=(j,j+3,\ldots,j+3k),\qquad j=0,1,2 .
+\]
+Let $d_B$ be the shortest-path metric with unit edge lengths. Use value one on the paths and $1/2$ on the triangles. In the doubled graph take root 0. Shorten each path to one doubled link by contracting away from 0, then contract the links on paths 1 and 2. Their two contracted vertices form a doubled pair. Contract it, leaving a doubled triangle, and contract its two nonroot vertices. Lemma~\ref{reduce} proves feasibility and gives only cycle quotients.
+
+The LP objective is at least $N$ by the degree sum and minimum nonzero distance. Equality holds here and allows only unit distances. Each internal path vertex has just two eligible neighbors, so the unit caps force both path values to one. The remaining incident values sum to one at each triangle vertex. This forces halves on both triangles, proving uniqueness.
+
+\begin{lemma}\label{base}
+The optimal tour length in $d_B$ is $4k+2$. An optimum contains $0,3,6$ consecutively in this order.
+\end{lemma}
+\begin{proof}
+Expand each tour edge into a shortest path. This produces a connected spanning closed walk of the same length. Internal degree parity makes the traversal counts along each $P_j$ all even or all odd. The cut of the left triangle shows that zero or two paths are odd. No path has two unused edges, since the intervening vertices would be isolated from the rest.
+
+If all three paths are even, they cost at least $6(k-1)\ge4k+2$. Otherwise the two odd paths cost at least $2k$. If the even path has no unused edge it costs at least $2k$, and at least one triangle edge is needed at each end to balance the odd endpoints. If it has a gap it costs at least $2(k-1)$. The segment on either side of the gap, possibly just its endpoint, must connect to the rest through its end triangle. At that endpoint the number of incident triangle traversals is even and positive. The two triangles thus cost at least four together. In every case the length is at least $4k+2$.
+
+Traverse paths 0 and 1 once each, and double all but the last edge of path 2, omitting that last edge. On each triangle use the two edges from the endpoint of path 2 to the other endpoints. This connected even multigraph has length $4k+2$. Start its Euler circuit from 0 along path 0. The first two edges are forced in sequence after this choice. Shortcutting keeps $0,3,6$ consecutive and cannot reduce the length below the lower bound.
+\end{proof}
+
+\subsection{The splice and its critical cuts}
+Write $W$ for the graph in Section~\ref{instance}. Remove $u=3$ from $B$ and $r=0$ from $W$, taking disjoint copies $A=V(B)\setminus\{u\}$ and $C=V(W)\setminus\{r\}$. Then $n=|A|+|C|=N+20$. Retain both internal doubled supports, meaning the labelled copies representing twice the two LP points. Replace the four incident IDs on each side by the following four IDs between the two sides.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Vertex in $A$ & Vertex in $C$ & Number of IDs & Value of $x$\\
+\midrule
+$0_B$ & $13_W$ & 2 & $1$\\
+$6_B$ & $1_W$  & 1 & $1/2$\\
+$6_B$ & $8_W$  & 1 & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $x$ be the half-copy point. To reduce $C$, use the following doubled pairs in $W$-numbering, naming the resulting vertices $22,\ldots,31$ in order.
+\[
+ \begin{gathered}
+ (1,11),\ (2,14),\ (3,9),\ (4,16),\ (5,20),\\
+ (6,18),\ (7,21),\ (8,19),\ (10,17),\ (12,15).
+ \end{gathered}
+\]
+The next three induced blocks are simple $K_4$ graphs, as is seen from the two cycles of $W$.
+\[
+ \{26,27,28,29\}\to32,\quad
+ \{24,25,30,32\}\to33,\quad
+ \{22,23,31,33\}\to34 .
+\]
+Contract the doubled pair $\{13,34\}$. Only the outer endpoints of the four outgoing IDs of $C$ changed in the splice. The above steps therefore apply inside $C$, and contracting it recovers the doubled graph of $B$. Continue with the reductions of $B$ at root $0_B$. Lemmas~\ref{reduce} and~\ref{root} prove feasibility and exactly three $K_5$ quotients at every root. The positive pair count is
+\[
+ (3k+6-2)+(33-3)+3=3k+37=n+14 .
+\]
+
+\subsection{A metric forcing the prescribed solution}
+Let $p$ fix $A$ and map $C$ to $u$, and let $q$ fix $C$ and map $A$ to $r$. Give $t$ diagonal zero, value two on cross pairs absent from the table, and value one on every other distinct pair. Define
+\[
+ c_k(i,j)=n\,d_B(p(i),p(j))+c_W(q(i),q(j))+t(i,j).
+\]
+The two pullbacks satisfy the triangle inequality. The positive off-diagonal values of $t$ lie in $\{1,2\}$, so $c_k$ is an integer metric.
+
+\begin{lemma}\label{unique}
+Over all real subtour points on $A\cup C$, the unique minimizer for $c_k$ is $x$ and its cost is $nN+n+33$.
+\end{lemma}
+\begin{proof}
+Take any feasible $y$ and put $s=y(\cut(A))\ge2$. Project under $p$ and $q$ by summing coordinates with the same image and dropping loops. Each nontrivial projected cut is a cut of the original point on its inverse image, hence has value at least two. The degrees of $y^B,y^W$ are two except at $u,r$, respectively, where they equal $s$. Until we prove $s=2$ we do not assume that the projections are subtour points or that their coordinates are at most one.
+
+The total masses are $N-1+s/2$ and $21+s/2$. Thus $d_B\cdot y^B\ge N-1+s/2$. In $W$ the ten matching pairs inside $C$ have their original values, each at most one. The lifted cut of $\{r,13_W\}$ gives
+\[
+ s+2-2y^W_{r,13_W}\ge2.
+\]
+It follows that $y^W(M)\le10+s/2$ and
+\[
+ c_W\cdot y^W=42+s-y^W(M)+y^W(Z)\ge 32+s/2 .
+\]
+Equivalently, add half the values of the eleven matching-pair cuts to the total mass. Each nonmatching pair then has coefficient two, and each matching pair coefficient one. This is the lower certificate used in the formal argument.
+
+Since $t\cdot y\ge n$, combining the bounds gives
+\begin{equation}\label{projected}
+ c_k\cdot y\ \ge\ nN+n+33+\frac{n+1}{2}(s-2).
+\end{equation}
+The projections of $x$ give the two specified optima and $t\cdot x=n$. Any other minimizer must have $s=2$, so both projections are ordinary feasible subtour points. Equality in the three bounds forces the two unique optima and zero on every unlisted cross pair. The projections fix all internal pairs. Each of $13_W,1_W,8_W$ has only one allowed partner across the splice, fixing the three remaining values separately. This proves uniqueness.
+\end{proof}
+
+\paragraph{An explicit dual check.}
+The same argument gives vertex prices $(n+1)/2$ on $A$ and $1$ on $C$. The cut $A$ has price $(n+1)/2$. Give price $1/2$ to $A\cup\{13_W\}$ and to each of the ten matching pairs inside $C$, with all other prices zero. For each edge, its two vertex prices and the prices of the cuts separating its ends sum to at most its cost by the three pointwise bounds above. Twice the sum of all prices is $nN+n+33$. The artifact checks these inequalities with integers after multiplying by two.
+
+\subsection{The exact tour and limiting gap}
+\begin{proof}[Completion of the proof of Theorem~\ref{sharp}]
+A Hamiltonian tour projects to a spanning closed walk in each factor. Shortcutting repeated vertices in the two metrics gives lower bounds $4k+2$ and $34$. All $n$ tour edges cost at least one under $t$. Therefore
+\[
+ \OPT(c_k)\ge n(4k+2)+34+n.
+\]
+Take the base optimum from Lemma~\ref{base} and replace $3_B$ between $0_B$ and $6_B$ by the path from $13_W$ to $1_W$ obtained by deleting $0_W$ from $T_W$. It visits each vertex of $C$ once. Both joining pairs are listed, and the two projections recover the factor optima with only zero-length repeats. This attains the lower bound.
+
+Together with Lemma~\ref{unique} this gives the stated values. Direct subtraction yields
+\[
+ 4H_k-3O_k=7n+30,\qquad
+ 0<\frac43-\frac{O_k}{H_k}=\frac{7n+30}{3H_k}\le\frac{1}{k+1}.
+\]
+The last inequality follows by expansion, since $3H_k-(7n+30)(k+1)=6k^2+31k+184$. The upper bound from Theorem~\ref{dist} and convergence of these ratios prove the supremum assertion.
+\end{proof}
+
+\section{Reproduction, scope and future work}\label{checks}
+\paragraph{Computations.}
+All code, certificates, expected results and instructions accompany version~1.0.0 \cite{release}. The input is a rational metric with exact half-integral coordinates or their labelled copies. The two programs return multiplicities, an Euler walk and the shortcut tour. The width-six code is \code{paper/support\_dp.py}. The eight-mask code in \code{mixed\_tsp} also exports tables that a separate verifier checks by the Bellman inequalities and a realizing assignment. Its default recognizer uses Lemma~\ref{reduce}. The independent cut check enumerates sets of at most four IDs using their intersections modulo two with a fundamental cycle basis. A set is a cut exactly when all those parities vanish, by orthogonality of the cycle and cut spaces.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Metric & $n$ & $\HK$ & $\OPT$ & Width six & Eight masks\\
+\midrule
+$c_W$  & 22 & 33 & 34 & 34 & 34\\
+$c_4$  & 35 & 593 & 699 & 702 & 739\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rightmost columns are costs \emph{before} shortcutting, constant across roots in these examples. Both implementations reach 34 at all 22 roots of $W$, and each reaches 699 for some root of $c_4$. The width-six tests also compare 16 small cases with exhaustive multiplicity search. An independent C++ loop checks all $2^{21}-1$ nontrivial splits of $W$. Nine fixed family members have an integer dual check and an explicit optimal tour verified against the formulas. These finite computations supplement the proofs.
+
+\paragraph{Formal scope.}
+The 65 Lean modules of the frozen reconstruction \cite{source} establish the mixed distribution and existential tour bounds. The additional formal proof of Proposition~\ref{mask} gives existence of solutions to the compressed equations and proves that every solution has the stated minimum, admits a tour within its value and satisfies the $4/3$ inequality. See \code{compressed\_four\_thirds} in \code{Compressed.lean} and the all-mask results in \code{AllMasks.lean}. The latter use a strictly positive auxiliary law. The optimization itself requires no probabilities.
+
+For Theorem~\ref{sharp} the formal files cover cut-price certificates, projection of real LP points, the lower bound and uniqueness implication under explicit splice and factor hypotheses, the invariance of the $K_5$ count under rerooting, the base traversal count given its parity and connectivity premises, and the limiting calculation. The concrete construction, verification of all these hypotheses for every $k$ and the tour lift are proved on paper. We make no end-to-end formal claim for Theorem~\ref{sharp}, the width-six program, running times, the greedy recognizer or either Python implementation.
+
+\paragraph{Future work.}
+Finding a qualifying optimal point, extending the transfer to other degree cuts, and understanding lower bounds with a positive density of $K_5$ quotients remain separate questions. The unrestricted half-integral and general metric cases are outside our conclusions.
 
 \paragraph{Provenance.}
-This preprint develops the AIMath Project note \cite{source} under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, adding the constructive extraction and its tests. Research direction and oversight by \href{https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/README.md}{Nashimiruku}. AI tools assisted proof development, formalization, verification, code and writing. The preprint has not received external peer review.
+This version develops the AIMath note \cite{source} and the subsequent width-six preprint, with the project text adapted under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Research direction and oversight by \href{https://github.com/51mns}{Nashimiruku}. AI tools assisted proof development, formalization, computation, writing and independent technical checks. The preprint has not undergone external peer review.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\small
 \bibitem{JKW} B. Jin, N. Klein and D. P. Williamson.
-\href{https://doi.org/10.1007/s10107-025-02193-5}{A 4/3-approximation algorithm for half-integral cycle cut instances of the TSP}. \emph{Mathematical Programming}, 2025. \href{https://arxiv.org/abs/2211.04639}{Preprint}.
+\href{https://doi.org/10.1007/s10107-025-02193-5}{A 4/3-approximation algorithm for half-integral cycle cut instances of the TSP}. \emph{Mathematical Programming}, 2025. \href{https://arxiv.org/abs/2211.04639v2}{Preprint v2}.
 \bibitem{G} A. Gupta, E. Lee, J. Li, M. Mucha, H. Newman and S. Sarkar.
 \href{https://doi.org/10.1007/s10107-024-02065-4}{Matroid-based TSP rounding for half-integral solutions}. \emph{Mathematical Programming} 206 (2024), 541--576.
-\bibitem{V} T. Villa, E. Vercesi, J. Barta and M. Mastrolilli.
-\href{https://optimization-online.org/?p=36472}{The integrality gap of the traveling salesman problem is 4/3 if the LP solution has at most $n+8$ non-zero components}. Optimization Online, August 2026 revision.
 \bibitem{Le} H. Le.
 \href{https://arxiv.org/abs/1804.01588}{A PTAS for subset TSP in minor-free graphs}. arXiv:1804.01588, 2018.
+\bibitem{V} T. Villa, E. Vercesi, J. Barta and M. Mastrolilli.
+\href{https://optimization-online.org/?p=36472}{The integrality gap of the traveling salesman problem is 4/3 if the LP solution has at most $n+8$ non-zero components}. Optimization Online, August 2026 revision.
+\bibitem{Wang} C. Wang.
+\href{https://doi.org/10.5281/zenodo.24630526}{Fixed-terminal paths and finite certificates for the metric traveling salesman problem}. Zenodo preprint, version 1.0, 28 November 2026.
+\bibitem{Fis} M. Fischetti.
+\href{https://doi.org/10.5281/zenodo.24971816}{A proof of uniform 9-Eulerian 4/3-domination for third-integral ($\le n+6$) and compact 3-Eulerian certification for half-integral ($\le n+10$) TSP solutions}. Zenodo preprint, version 3, 8 December 2026.
+\bibitem{BB} G. Benoit and S. Boyd.
+\href{https://doi.org/10.1287/moor.1080.0337}{Finding the exact integrality gap for small traveling salesman problems}. \emph{Mathematics of Operations Research} 33 (2008), 921--931.
+\bibitem{MS} T. M\"omke and O. Svensson.
+\href{https://arxiv.org/abs/1104.3090}{Approximating graphic TSP by matchings}. FOCS, 2011.
+\bibitem{HN} A. Haddadan and A. Newman.
+\href{https://arxiv.org/abs/1907.02120}{Towards improving Christofides algorithm on fundamental classes by gluing convex combinations of tours}. arXiv:1907.02120, 2019.
 \bibitem{source} AIMath Project.
-\href{https://github.com/51mns/TSP-Mixed-Hierarchy/tree/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e}{A four-thirds tour bound for mixed doubled-cycle and $K_5$ critical hierarchies}. Note, certificate data, witness and formal sources, snapshot \code{55c7ad5}, 2026.
+\href{https://github.com/51mns/TSP-Mixed-Hierarchy/tree/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e}{A four-thirds tour bound for mixed doubled-cycle and $K_5$ critical hierarchies}. Frozen proof and example, 10 December 2026. \href{https://github.com/51mns/TSP-Mixed-Hierarchy/tree/94d1d63bfa835c40ea9bd26c7d248274ad8b980e/paper}{Width-six revision}, 12 December 2026.
+\bibitem{release} AIMath Project.
+\href{https://github.com/51mns/TSP-Mixed-Hierarchy/releases/tag/v1.0.0}{Mixed critical hierarchies in metric TSP}. Version 1.0.0, 2026. Source, proofs, certificates and reproduction instructions.
 \end{thebibliography}
 \end{document}

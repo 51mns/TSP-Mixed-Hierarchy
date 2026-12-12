@@ -1,50 +1,51 @@
-# A 4/3 tour bound for mixed doubled-cycle and K₅ hierarchies
+# A sharp four-thirds bound for mixed critical hierarchies in metric TSP
 
-This repository contains a Lean 4 proof of a tour-existence bound for a restricted class of symmetric metric traveling salesman instances. The critical-cut hierarchy may contain both doubled-cycle and simple K₅ quotients. A separate exact 22-vertex example illustrates the scope of the result. This is an AI-assisted research note, not a peer-reviewed paper.
+**AIMath Project · v1.0.0 · 12 December 2026**
 
-[Read the English research note](MANUSCRIPT.md) · [Reproduce the checks](REPLAY.md) · [License scope](LICENSE-SCOPE.md)
+[Paper (PDF)](paper/tsp.pdf) · [LaTeX](paper/tsp.tex) · [Frozen release](https://github.com/51mns/TSP-Mixed-Hierarchy/releases/tag/v1.0.0) · [Reproduction](REPLAY.md) · [Review and limitations](REVIEW.md)
 
-## Constructive preprint
+The input is a symmetric metric and a **supplied half-integral feasible subtour point** $x$. Replace each pair $uv$ by $2x_{uv}$ labelled copies. In this four-regular graph a critical shore has four outgoing copies and crosses no other such tight cut. Root the family at one vertex. For every nonleaf, contract each child and the exterior to a block and drop loops. We require a doubled cycle or a simple $K_5$ at every quotient, in arbitrary order and depth.
 
-[Read the PDF](paper/tsp.pdf) · [LaTeX](paper/tsp.tex) · [Algorithm and checks](paper/README.md) · [Witness tour](paper/tour.json)
+## Three results
 
-Theorem 2 adds deterministic polynomial-time extraction for a **given qualifying half-integral point** and rational metric. The algorithm builds the critical hierarchy, refines it to cuts of at most six labelled IDs and minimizes the cost of a connected spanning even multigraph on the support. Its bound is relative to the input point. Comparing with the Held–Karp optimum requires this point to be optimal.
+1. **Distribution.** There is a finite rational distribution on connected spanning even multigraphs. Each labelled copy has expected multiplicity at most $2/3$. The proof includes [243 integer certificates](paper/k5.txt) with 2,148 positive terms.
+2. **Deterministic extraction.** In polynomial time for rational costs, recognize this condition and return a Hamiltonian tour of cost at most $\frac43 c^\top x$. If $x$ is optimal this is at most $\frac43\mathrm{HK}(c)$, hence at most $\frac43\mathrm{OPT}(c)$. The algorithm does not find a qualifying LP optimum for a general metric.
+3. **Sharpness.** For every $k\ge4$ there is an integer metric on $n=3k+23$ vertices whose unique LP optimum is half-integral, has $n+14$ positive pairs, and yields exactly three $K_5$ quotients at **every** root. The exact values are
 
-The [implementation](paper/support_dp.py) and mathematical proof of extraction are separate from the existing 65-module Lean proof. The [regression tests](paper/test_dp.py) check the witness for every root and compare 16 small inputs against exhaustive search. The witness has tour optimum 34 and LP optimum 33. The preprint has not received external peer review.
+$$
+H_k=n(3k+4)+33,\qquad O_k=n(4k+3)+34,\qquad 4H_k-3O_k=7n+30 .
+$$
 
-## Theorem
+Thus the supremum of the tour optimum divided by the LP optimum is $4/3$ even with these unavoidable $K_5$ quotients. This is an LP-gap statement. The worst-case performance of a particular implementation relative to the tour optimum could be better.
 
-Let \(G=(V,E)\) be a finite loopless multigraph. Parallel edge copies have distinct labels. Every vertex must have degree four, and every nonempty proper vertex set must have at least four edges leaving it.
+## Run the example
 
-Fix a root \(r\in V\). A set is *tight* if exactly four edges leave it. A set is *critical* if it is tight and no tight set crosses it. Two sets cross when their intersection, their two differences and the complement of their union are all nonempty. Keep the critical sets that do not contain \(r\).
+Use Python 3.11 or later from the repository root. The solvers and checkers use the standard library.
 
-For each such set \(S\) with at least two vertices, form the quotient on its maximal proper rooted critical subsets and the exterior \(V\setminus S\), counting edges between blocks with multiplicity. Assume each quotient is either a cycle of length at least three with each edge doubled, or a simple \(K_5\). This is a hypothesis for the chosen root; the theorem does not require it for every root.
+```sh
+python3 -B -m mixed_tsp demo
+python3 -B paper/support_dp.py
+python3 -B -m tools.replay --hashes
+```
 
-The three terminal declarations in [MixedTheorem.lean](MixedTheorem.lean) state:
+The [22-vertex instance](examples/witness22.json) has LP optimum 33 and tour optimum 34. Both implementations return cost 34 at every root. Its three $K_5$ quotients and unique support of size $n+11$ separate it from the all-cycle and $n+8$ hypotheses. It lies within [Wang's stated $n+11$ result](https://doi.org/10.5281/zenodo.24630526).
 
-1. **mixed_spanning_even.** There is a finite rational distribution over connected spanning even multigraphs. Every original edge label is used zero, one or two times per outcome, and at most \(2/3\) times in expectation.
-2. **mixed_four_thirds_halfCopy.** For nonnegative symmetric costs satisfying the triangle inequality on the complete vertex set, there is a tour of cost at most \((4/3)c^\top x\), where \(x_{\{u,v\}}=m_G(u,v)/2\). Here \(m_G(u,v)\) counts the original edge copies joining \(u,v\); \(x\) is indexed by unordered endpoint pairs.
-3. **mixed_four_thirds_heldKarp.** If this particular half-copy point is optimal for the subtour LP, then \(\mathrm{OPT}(c)\le (4/3)\mathrm{HK}(c)\). This LP has nonnegative pair variables, zero diagonal, degree two at every vertex, and cut value at least two at every nonempty proper set.
+| Deterministic implementation | What the table records | Minimization before shortcutting |
+|---|---|---|
+| [Width six](paper/support_dp.py) | Multiplicities on at most six IDs and a partition of active IDs | All connected spanning even support assignments with 0, 1 or 2 uses per ID |
+| [Eight masks](mixed_tsp/dp.py) | Eight even four-bit boundary masks, four parity states per cycle link | The subfamily connecting each quotient internally and using two distinct root IDs once |
 
-Declarations are in the AIMath.TSP namespace. Lean's tour and LP statements are parameterized by a nontrivial vertex type (\(|V|\ge2\)). The conventional metric TSP and Held–Karp result discussed here is for \(|V|\ge3\); the two-vertex Lean endpoint is not a separate claim about the standard TSP.
+On [the 35-vertex member](evidence/sharp35-comparison.json) these two minima are 702 and 739. Each implementation attains the tour optimum of 699 at some root. See [program interfaces](paper/README.md) for the input format, exact sampler, and separately checked reconstruction.
 
-The half-copy comparison follows by taking an outcome of cost no greater than the expected cost, traversing an Euler tour and shortcutting. LP feasibility alone does not justify replacing \(c^\top x\) by the LP minimum. The original Lean proof establishes existence. The separate preprint adds deterministic extraction on supplied qualifying inputs. The general 4/3 conjecture and priority questions remain outside these results.
+## Proofs and review
 
-## A scope example
-
-The [22-vertex example](witness/REPORT.md) has two disjoint odd cycles of lengths 9 and 13, and a doubled perfect matching. It has 44 labelled edge copies on 33 unordered pairs. The exact checks cover all 2,097,151 unoriented nontrivial cuts and give minimum cut four. For every root there are 35 rooted critical sets, including 21 singletons. The 14 non-leaf sets give three simple K₅ and eleven doubled-triangle quotients.
-
-Give matching pairs cost 1, cycle pairs cost 2, and off-support pairs cost 3. The example's half-copy point is the unique subtour-LP optimum, with value 33. The example satisfies neither of two compared sufficient conditions: no root has an all-cycle hierarchy, and no optimum has support size at most \(n+8=30\). It is not presented as a separation from every published result or as a lower-bound example for the 4/3 ratio.
-
-The example uses exact Python and C++ checks plus an analytic LP argument. It is not a Lean instantiation of the example. The general theorem and the finite example have separate verification steps in [REPLAY.md](REPLAY.md).
+- [MixedTheorem.lean](MixedTheorem.lean) concludes the fixed 65-module proof of the distribution and existential bounds. The conventional TSP statements here use at least three vertices.
+- The 16 additional algorithm modules include [Compressed.lean](lean/Compressed.lean) and [AllMasks.lean](lean/AllMasks.lean). They prove the eight-mask equations, their attained minimum on the restricted family and the tour guarantee.
+- Six further Lean modules prove parts of the sharpness argument. The [scope table](REVIEW.md#formal-boundary) separates formal statements, the all-parameter mathematical proof and finite checks. The full lower-bound construction, width-six algorithm and Python code have no end-to-end Lean verification.
+- The research scope is frozen at v1.0.0. The results do not settle the unrestricted metric TSP conjecture. Independent AI checks have been performed. No external human peer review or priority determination is claimed.
 
 ## Related work
 
-- B. Jin, N. Klein and D. P. Williamson, [A 4/3-Approximation Algorithm for Half-Integral Cycle Cut Instances of the TSP](https://arxiv.org/abs/2211.04639v2), 2023 preprint revision; [journal DOI](https://doi.org/10.1007/s10107-025-02193-5). Their all-cycle result includes an algorithm. Section 4 of the new preprint gives a support-based algorithm for the mixed condition.
-- A. Gupta, E. Lee, J. Li, M. Mucha, H. Newman and S. Sarkar, [Matroid-based TSP rounding for half-integral solutions](https://doi.org/10.1007/s10107-024-02065-4), *Mathematical Programming* 206, 541–576 (2024). See Lemma 6.5 and the separate analysis of K₅ degree quotients. The use of K₅ quotients is not itself new.
-- T. Villa, E. Vercesi, J. Barta and M. Mastrolilli, [The Integrality Gap of the Traveling Salesman Problem is 4/3 if the LP Solution Has at Most n+8 Non-Zero Components](https://optimization-online.org/?p=36472), preprint, updated 31 August 2026.
-- B. Jin, N. Klein and D. P. Williamson, [Maximum Entropy is a 10/7-Approximation Algorithm for the TSP on Half-Integral Cycle Cut Instances](https://arxiv.org/abs/2607.01536v2), 2026 preprint revision. This is a distinct algorithmic guarantee, not an all-cycle integrality-gap improvement.
+The paper develops the [cycle-cut approach of Jin, Klein and Williamson](https://arxiv.org/abs/2211.04639v2). Earlier work already treats [$K_5$ in half-integral rounding](https://doi.org/10.1007/s10107-024-02065-4) and gives [three-path lower bounds](https://arxiv.org/abs/1104.3090). The [comparison and source notes](REVIEW.md#comparison-with-prior-work) explain which claims follow from earlier results and which combination is proved here.
 
-## Provenance
-
-AIMath Project. Research direction and oversight: なしみるく. AI tools assisted proof development, formalization and checking. This source is a versioned reconstruction of earlier project work; byte identity with the earlier archive is not asserted. See [SOURCE-PROVENANCE.md](SOURCE-PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Research direction and oversight by **なしみるく (Nashimiruku)**. AI assistance included proofs, code, independent checks and writing. See [provenance](SOURCE-PROVENANCE.md), [license scope](LICENSE-SCOPE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

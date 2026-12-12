@@ -12,6 +12,8 @@ c^\top y=2n-y(M)+y(Z)\ge 2n-n/2=33.
 
 The half-copy point attains 33. Equality forces value 1 on every matching pair and value 0 off support. The remaining degree equations on each odd cycle force each cycle edge to \(1/2\). Thus the unique optimal support has 33 pairs, not just one optimum with potentially sparse alternatives.
 
-Every root has K₅ quotients, so the example falls outside the all-cycle-cut hypothesis. The unique optimum has \(33>22+8\) nonzero components, so it also falls outside the cited \(n+8\) condition. See the [related work](../README.md#related-work). These comparisons do not exclude all known bounds or make a novelty or runtime claim. The mixed-hierarchy theorem guarantees a tour of cost at most 44 for this example.
+Every root has three K₅ quotients, excluding the all-cycle hypothesis. The unique optimum has 33 positive pairs, exceeding the cited n+8 condition. It meets the n+11 threshold of [Wang, Theorem 7.7](https://doi.org/10.5281/zenodo.24630526). See the [comparison](../REVIEW.md#comparison-with-prior-work).
+
+The mixed-hierarchy bound is 44. The [two implementations](../paper/README.md) give cost 34 at all 22 roots. Costs are integral and a tour of cost 33 would have to be the unique fractional LP optimum. This proves that 34 is optimal. The [width-six tour](../paper/tour.json) and the eight-mask tour used in the paper both attain it.
 
 The checks can be reproduced with [REPLAY.md](../REPLAY.md).

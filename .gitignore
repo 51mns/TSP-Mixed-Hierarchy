@@ -1,0 +1,17 @@
+.build/
+.venv/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.egg-info/
+*.aux
+*.out
+*.toc
+paper/*.log
+paper/*.synctex.gz
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
