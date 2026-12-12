@@ -4,6 +4,14 @@ This repository contains a Lean 4 proof of a tour-existence bound for a restrict
 
 [Read the English research note](MANUSCRIPT.md) · [Reproduce the checks](REPLAY.md) · [License scope](LICENSE-SCOPE.md)
 
+## Constructive preprint
+
+[Read the PDF](paper/tsp.pdf) · [LaTeX](paper/tsp.tex) · [Algorithm and checks](paper/README.md) · [Witness tour](paper/tour.json)
+
+Theorem 2 adds deterministic polynomial-time extraction for a **given qualifying half-integral point** and rational metric. The algorithm builds the critical hierarchy, refines it to cuts of at most six labelled IDs and minimizes the cost of a connected spanning even multigraph on the support. Its bound is relative to the input point. Comparing with the Held–Karp optimum requires this point to be optimal.
+
+The [implementation](paper/support_dp.py) and mathematical proof of extraction are separate from the existing 65-module Lean proof. The [regression tests](paper/test_dp.py) check the witness for every root and compare 16 small inputs against exhaustive search. The witness has tour optimum 34 and LP optimum 33. The preprint has not received external peer review.
+
 ## Theorem
 
 Let \(G=(V,E)\) be a finite loopless multigraph. Parallel edge copies have distinct labels. Every vertex must have degree four, and every nonempty proper vertex set must have at least four edges leaving it.
@@ -20,7 +28,7 @@ The three terminal declarations in [MixedTheorem.lean](MixedTheorem.lean) state:
 
 Declarations are in the AIMath.TSP namespace. Lean's tour and LP statements are parameterized by a nontrivial vertex type (\(|V|\ge2\)). The conventional metric TSP and Held–Karp result discussed here is for \(|V|\ge3\); the two-vertex Lean endpoint is not a separate claim about the standard TSP.
 
-The half-copy comparison follows by taking an outcome of cost no greater than the expected cost, traversing an Euler tour and shortcutting. LP feasibility alone does not justify replacing \(c^\top x\) by the LP minimum. The proof does not establish the general 4/3 conjecture, an algorithm with a polynomial running-time guarantee, or priority over all related work.
+The half-copy comparison follows by taking an outcome of cost no greater than the expected cost, traversing an Euler tour and shortcutting. LP feasibility alone does not justify replacing \(c^\top x\) by the LP minimum. The original Lean proof establishes existence. The separate preprint adds deterministic extraction on supplied qualifying inputs. The general 4/3 conjecture and priority questions remain outside these results.
 
 ## A scope example
 
@@ -32,7 +40,7 @@ The example uses exact Python and C++ checks plus an analytic LP argument. It is
 
 ## Related work
 
-- B. Jin, N. Klein and D. P. Williamson, [A 4/3-Approximation Algorithm for Half-Integral Cycle Cut Instances of the TSP](https://arxiv.org/abs/2211.04639v2), 2023 preprint revision; [journal DOI](https://doi.org/10.1007/s10107-025-02193-5). Their all-cycle result includes an algorithm, whereas the mixed result here is an existence bound.
+- B. Jin, N. Klein and D. P. Williamson, [A 4/3-Approximation Algorithm for Half-Integral Cycle Cut Instances of the TSP](https://arxiv.org/abs/2211.04639v2), 2023 preprint revision; [journal DOI](https://doi.org/10.1007/s10107-025-02193-5). Their all-cycle result includes an algorithm. Section 4 of the new preprint gives a support-based algorithm for the mixed condition.
 - A. Gupta, E. Lee, J. Li, M. Mucha, H. Newman and S. Sarkar, [Matroid-based TSP rounding for half-integral solutions](https://doi.org/10.1007/s10107-024-02065-4), *Mathematical Programming* 206, 541–576 (2024). See Lemma 6.5 and the separate analysis of K₅ degree quotients. The use of K₅ quotients is not itself new.
 - T. Villa, E. Vercesi, J. Barta and M. Mastrolilli, [The Integrality Gap of the Traveling Salesman Problem is 4/3 if the LP Solution Has at Most n+8 Non-Zero Components](https://optimization-online.org/?p=36472), preprint, updated 31 August 2026.
 - B. Jin, N. Klein and D. P. Williamson, [Maximum Entropy is a 10/7-Approximation Algorithm for the TSP on Half-Integral Cycle Cut Instances](https://arxiv.org/abs/2607.01536v2), 2026 preprint revision. This is a distinct algorithmic guarantee, not an all-cycle integrality-gap improvement.

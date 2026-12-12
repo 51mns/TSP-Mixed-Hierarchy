@@ -1,0 +1,288 @@
+% AIMath Project. Research direction and oversight: なしみるく.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{microtype,enumitem,xcolor,fancyhdr}
+\usepackage[margin=28mm,headheight=15pt,headsep=17pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{16324B}
+\definecolor{sea}{HTML}{006460}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={AIMath Project}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlist{topsep=.4em,itemsep=.25em,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\shorttitle}{Mixed critical hierarchies and metric TSP}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shorttitle}
+\fancyhead[R]{\small\sffamily\color{ink}AIMath Project}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}PREPRINT \quad 12 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\heading}[2]{\hypersetup{pdftitle={#1}}\thispagestyle{plain}
+\noindent{\color{sea}\small\sffamily\bfseries AIMATH PROJECT\hfill PREPRINT \quad 12 DECEMBER 2026}\par
+\vspace{3pt}\hrule\vspace{18pt}
+{\noindent\color{ink}\fontsize{21}{25}\selectfont\bfseries\raggedright #2\par}
+\vspace{10pt}\noindent{\large AIMath Project}\par\vspace{11pt}}
+\newenvironment{summary}{\begingroup\small\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\newcommand{\keywords}[1]{\par\noindent{\small\textit{Keywords.} #1}\par\medskip}
+\newcommand{\name}[1]{\textnormal{\textsf{#1}}}
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+
+\newcommand{\HK}{\operatorname{HK}}
+\newcommand{\cut}{\delta}
+\heading{A four-thirds tour bound for mixed critical hierarchies}{A four-thirds tour bound for mixed\\ critical hierarchies in metric TSP}
+\begin{summary}
+Consider a half-integral subtour point whose four-regular multigraph has only doubled cycles and simple $K_5$ graphs as quotients of its rooted critical-cut hierarchy. We construct a finite rational distribution on connected spanning even multigraphs with expected usage at most $2/3$ per edge copy. A table of 243 small integer certificates handles $K_5$. We then give a deterministic polynomial-time algorithm that takes the point and rational metric as input. A binary refinement has at most six edge copies across every cut, so a dynamic program can optimize directly over the support. The resulting tour costs at most $4/3$ times the given point, and hence at most $4/3$ times the subtour optimum when the point is optimal. A 22-vertex example has a unique optimum of value 33, support size 33 and tour optimum 34.
+\end{summary}
+\keywords{Metric TSP, subtour relaxation, critical cuts, half-integrality, dynamic programming}
+
+\section{Problem and conclusions}
+For a finite vertex set $V$, $n=|V|\ge3$, let $c$ be a symmetric nonnegative cost on all pairs, zero on the diagonal and satisfying the triangle inequality. We allow zero distances between distinct vertices. Write $\HK(c)$ for the minimum of $c\cdot y$ over nonnegative vectors on unordered distinct pairs satisfying
+\[
+ y(\cut(v))=2\quad(v\in V),\qquad
+ y(\cut(S))\ge2\quad(\varnothing\ne S\subsetneq V).
+\]
+Here $\cut(S)$ denotes the cut of $S$, and $\cut(v)=\cut(\{v\})$. The two-vertex cut gives $4-2y_{uv}\ge2$, so the usual unit bounds follow. A Hamiltonian tour is feasible.
+
+Represent a half-integral feasible $x$ by a loopless multigraph $G=(V,E)$ having $2x_{uv}$ distinct edge IDs between $u$ and $v$. Then $|E|=2n$, $G$ is four-regular and every proper nonempty cut has at least four IDs. Conversely these conditions give a feasible point by halving the multiplicities. Below, cuts of $G$ count IDs. For $e=uv$ put $c_e=c_{uv}$.
+
+A proper nonempty set is \emph{tight} if its cut has size four. Sets cross if their intersection, both differences and the exterior of their union are nonempty. A tight set is \emph{critical} if it crosses no tight set. Fix a root $r$ and keep the critical sets avoiding $r$. At each nonsingleton such set $S$, the quotient has the maximal proper rooted critical subsets as children and $V\setminus S$ as an extra block. Contract each block and drop loops, retaining all interblock IDs. The \emph{mixed condition} requires every quotient to be a cycle on at least three blocks with all edges doubled or a simple $K_5$.
+
+\begin{theorem}[Distribution]\label{dist}
+Under the mixed condition there is a finite rational law on $m\in\{0,1,2\}^E$ such that every positive-probability outcome is connected, spanning and even, and $\E[m_e]\le2/3$ for every ID.
+\end{theorem}
+\begin{theorem}[Deterministic extraction]\label{algo}
+Given a half-integral feasible $x$ and rational metric $c$, one can recognize the mixed condition at a supplied root and, when it holds, deterministically find a tour $T$ in polynomial time with
+\[
+ c(T)\le \tfrac43 c\cdot x.
+\]
+If $x$ is optimal then $c(T)\le\tfrac43\HK(c)$. One may try all roots within the same polynomial-time guarantee.
+\end{theorem}
+
+The distribution bound also gives existence for real costs. The algorithm requires the qualifying point as input. Finding an optimum of this structure when several subtour optima exist is a separate problem.
+
+\paragraph{Relation to prior work.}
+Jin, Klein and Williamson \cite{JKW} obtain a randomized $4/3$ algorithm on half-integral cycle-cut inputs. We use their perspective of controlling a law on four-edge boundaries. The local task here is to support both cycle and $K_5$ quotients with the same family of laws. Gupta et al.\ \cite{G} already examine $K_5$ in their rounding for a wider half-integral class. Villa et al.\ \cite{V} obtain the four-thirds bound from an optimum with at most $n+8$ support pairs. Section \ref{instance} separates our sufficient condition from both the all-cycle and this sparse-support hypothesis. The exact optimization step belongs to the general family of connectivity dynamic programs for TSP on bounded-width graphs, as in \cite[Appendix D]{Le}. Here the edge boundary and its bound arise directly from the quotient structure.
+
+\section{Four ports and their probability law}
+All rooted critical sets are laminar, since the root lies outside their union. They include every nonroot singleton and $V\setminus\{r\}$. Thus children partition their parent. Each ID away from $r$ belongs to the unique lowest critical set placing its endpoints in different children. We assign its multiplicity exactly there.
+
+At a tight set let its four boundary IDs be called ports. Record the parity of their multiplicities as a four-bit mask. The eight even masks split into four complementary pairs. Three correspond to the partitions of the ports into two pairs, and one consists of the empty and full masks. Designate one partition. Write $a,b$ for the masses of the other two classes, $d$ for the designated mass and $z$ for the empty/full mass. A law is \emph{good} if complementary masks have equal probabilities, the four masses are nonnegative and sum to one, and
+\begin{equation}\label{good}
+ d+z=1/3,\qquad a+z\ge1/3,\qquad b+z\ge1/3.
+\end{equation}
+It is enough to work with three laws
+\[
+ A=(1,1,1,0)/3,\quad B=(0,2,0,1)/3,\quad C=(2,0,0,1)/3 .
+\]
+Indeed the mixture weights are $3d,\ \tfrac32(b-d),\ \tfrac32(a-d)$, respectively. They are nonnegative by \eqref{good}, sum to one and reproduce even the individual mask probabilities by complement balance.
+
+\begin{lemma}[Compatible partitions]\label{charts}
+One can designate partitions at all boundaries so that at any doubled cycle the parent ports are grouped by end child, and at each child the designated pairs are the two tracks running from left to right.
+\end{lemma}
+\begin{proof}
+Delete the exterior block of a cycle quotient, leaving a chain of $k\ge2$ children. The two ports at each end form the forced parent grouping. Consider a child $S$ whose own quotient is a doubled cycle. Its designated grouping, forced by its own end blocks, must be transverse to the two sides of the parent chain. Otherwise two edges connect one neighboring parent block $N$ to the same end block $F$ of $S$. The blocks $N,F$ are disjoint and both tight, even if $N$ is the exterior. Thus $|\cut(N\cup F)|\le 4+4-4=4$. Equality follows from connectivity. This tight set crosses $S$, since $S\setminus F$ and the other neighboring block are nonempty, a contradiction.
+
+Choose a transverse grouping freely at the remaining children of a cycle. Every set has only one parent and a $K_5$ imposes no such constraint. The remaining free designations may be arbitrary. Order the first link's two IDs and transport the ordering down the chain by each transverse pairing in turn. In this order each designated child pair uses a common track.
+\end{proof}
+
+\begin{lemma}[Local transfer]\label{local}
+At each internal set, for every rational good incoming law there is a finite rational joint law of its incoming mask and its interchild multiplicities. The incoming marginal is prescribed. Each positive outcome connects the children internally, uses each interchild ID at most twice and gives every child an even boundary mask. Each child mask law is good at its designated partition and each interchild ID has expected usage at most $2/3$.
+\end{lemma}
+
+\subsection{Doubled cycles}
+We prove Lemma \ref{local} first for a chain of $k$ children, with one pair of IDs at each of its $k+1$ links including the two exterior links. The first and last states are fixed by the parent mask. In odd mode both link states are one-hot, $01$ or $10$, with total mass $a+b=2/3$. In even mode each is $00$ or $11$, with total mass $d+z=1/3$. Within each mode call a change of state a flip. Name the two odd classes so that $a$ has differing endpoint states and $b$ has equal ones. In even mode these cases are $d$ and $z$, respectively.
+
+For endpoints differing by parity $\epsilon\in\{0,1\}$ of the required number of flips, choose a random subset of the $k$ positions with that parity. Any common rational inclusion probability in
+\[
+ \left[\frac{\epsilon}{k},\
+ \frac{\max\{j\le k:j\equiv\epsilon\pmod2\}}{k}\right]
+\]
+is possible. Mix the two extreme cardinalities, rotating a fixed subset uniformly at each cardinality. If they coincide use just that size. Starting at the left, flip exactly at these positions. This reaches the right state. The same randomization for complementary endpoints makes every resulting mask complement-balanced.
+
+For a rate vector $f$ indexed by $a,b,d,z$, the four child masses, in the order odd flip, even flip, odd stay and even stay, are
+\[
+ (af_1+bf_2,\; df_3+zf_4,\; a(1-f_1)+b(1-f_2),\;
+ d(1-f_3)+z(1-f_4)).
+\]
+By Lemma \ref{charts} the third class is designated. The following choices are in the intervals above, including $k=2$ where the differing-endpoint rate must be $1/2$.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+$k$ & Input & Flip rates & Output masses\\ \midrule
+odd & $A,B,C$ & $(2,2,2,2)/3$ & $(4,2,2,1)/9$\\
+even & $A$ & $(1/2,1,1/2,1)$ & $(3,1,1,1)/6$\\
+even & $B$ & $(1/2,1/2,1/2,1)$ & $(1,1,1,0)/3$\\
+even & $C$ & $(1/2,0,1/2,1)$ & $(1,1,1,0)/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution gives \eqref{good} in every row. Realize $01,10,11$ on internal links by using exactly the marked IDs once. For $00$ double one ID chosen by a fair bit. All links are connected, and the parity along each child boundary is even. In odd mode complement symmetry gives each ID conditional mean $1/2$. In even mode each has mean one. The combined mean is $2/3$. Mixture proves the cycle case.
+
+\subsection{The five-block quotient}
+Label the exterior $0$ and the children $1,\ldots,4$. Read each block's four bits from least to most significant in increasing order of its neighbors. The three partition classes are represented by masks $3,5,6$, paired with $12,10,9$, respectively. Relabel the children to make the designated parent partition class $6$. The other two classes may be swapped because both orders are covered by the triangle. At each child any of the three partitions may be prescribed.
+
+The finite certificate \code{k5.txt} accompanying this paper has a row for each of the $3\cdot3^4=243$ choices. We give the precise arithmetic verification to make this part independently reproducible. A row begins with a five-digit ternary key. The first digit chooses $A,B,C$ in order and the other four specify the child classes in the order $3,5,6$, starting at digit zero. Next is a denominator $D$ and then terms $v*w$ of positive integral weight $w$. The six digits of $v$ are the multiplicities of
+\[
+ 12,\ 13,\ 14,\ 23,\ 24,\ 34 .
+\]
+For instance the row with key \code{00000} has denominator six and unit weights for
+\[
+ \mathtt{001110},\quad\mathtt{010011},\quad\mathtt{011100},\quad
+ \mathtt{100101},\quad\mathtt{101001},\quad\mathtt{110010}.
+\]
+
+For each term form the symmetric matrix $g$ on the children with these upper triangular entries and zero diagonal. Set $g_{i0}=g_{0i}=(\sum_{j=1}^4g_{ij})\bmod 2$ and $g_{00}=0$. This is the only exterior parity consistent with even child masks. Compute the four-bit mask at each block from its row modulo two. Let $C_i(t)$ be the sum of weights of terms with mask $t$ at block $i$. The checks in \code{check\_k5.py} are the following.
+\begin{enumerate}
+\item Each key occurs exactly once. Every term has six digits in $\{0,1,2\}$, the weights sum to $D>0$, and each child is reachable from child 1 in at most three positive internal steps.
+\item Every mask is even and $C_i(t)=C_i(15-t)$. Compute the class totals as
+\[
+ 2\big(C_i(3),C_i(5),C_i(6),C_i(0)\big).
+\]
+At block zero this vector equals $D$ times the requested vertex. At each child it satisfies \eqref{good} after division by $D$ and placement of the designated class.
+\item For each of the six positions $j$, $3\sum w v_j\le2D$.
+\end{enumerate}
+All 2,148 terms in the 243 rows pass these integer tests. Thus assigning mass $w/D$ proves each requested vertex case. A permutation of the actual ports induces a permutation of the three classes and commutes with taking complements, so the checks apply in the original ordering. Mixture finishes Lemma \ref{local}. The certificate is part of this computer-assisted proof. The source table and a second verification by Lean are in \cite{source}.
+
+\section{Composition and the cost bound}
+\begin{proof}[Proof of Theorem \ref{dist}]
+Select a uniform two-element subset of the four root IDs, assigning one to its members and zero to the others. This gives law $A$ at the top critical set and expected usage $1/2$ on the root IDs.
+
+Process internal sets with parents before children. At the current set the four boundary multiplicities are already assigned. Denote a history by $h$, its mass by $q(h)$ and its boundary mask by $M(h)$. Let $p$ be the marginal of $M$ and let $w(t,o)$ be the joint law from Lemma \ref{local} for this marginal. For $p(M(h))>0$ extend by the internal outcome $o$ with mass
+\[
+ q(h)\,\frac{w(M(h),o)}{p(M(h))}.
+\]
+A zero-marginal row has only zero-weight histories and only zero entries in the local law. One can omit it. Summing over $o$ restores every prior history mass, and summing over histories with mask $t$ gives $w(t,o)$. Hence the new edge expectations and child masks are correct while all previously fixed marginals persist. The masks use actual boundary parities and no independence between different sets is required.
+
+Each ID is assigned once. At termination every singleton has even degree, and the root has degree two. In every positive outcome induction from the leaves gives connectivity inside each set because the selected interchild edges connect its child blocks. The two root edges complete spanning connectivity. All laws are finite and rational.
+\end{proof}
+
+Nonnegative costs now give
+\begin{equation}\label{budget}
+ \E\left[\sum_e c_e m_e\right]\le\tfrac23\sum_e c_e
+ =\tfrac43 c\cdot x .
+\end{equation}
+Some positive outcome has cost no larger. Traverse its Euler circuit and keep the first occurrence of each vertex, returning to the start. Repeated triangle inequalities show that each shortcut costs at most the portion it replaces. This proves the existential tour bound. We next find such a tour without explicitly constructing the law.
+
+\section{Deterministic extraction on the support}\label{extraction}
+\subsection{Constructing a decomposition}
+\begin{lemma}\label{width}
+One can recognize the mixed condition in deterministic polynomial time and construct a rooted binary tree with leaves $V$ such that the vertex set below every node has at most six boundary IDs.
+\end{lemma}
+\begin{proof}
+Validate the input and form $G$. Three-edge deletion tests suffice to exclude a smaller cut, since any smaller deletion can be padded to three IDs. Enumerate all four-element subsets of $E$ and record the bipartition whenever deletion disconnects the graph. There are exactly two resulting components in that case. Each has at least four incident cut edges and the sum over components is at most eight. All four removed IDs therefore cross the bipartition. Conversely deleting a tight cut finds it.
+
+Orient each bipartition away from $r$ and retain precisely the sets disjoint from or nested with every other oriented set. This is valid because complementation preserves crossing. Inclusion now gives the critical tree. Count interblock IDs at each internal node and test the two quotient types. A doubled cycle can be recognized by a connected simple underlying graph of degree two with exactly two IDs per adjacent pair.
+
+For a doubled cycle join the children successively in the order of the chain left by the exterior. A nonempty consecutive subchain has two boundary links, hence four IDs. For $K_5$ join the four children in two pairs, then join these pairs. Each pair has $2\cdot3=6$ IDs leaving it, counting the exterior. The original critical nodes have boundary four. Finally join $V\setminus\{r\}$ to the leaf $\{r\}$. There are $2n-1$ nodes in the binary tree, including the final node with empty boundary.
+
+There are $O(n^4)$ candidate deletions, each test taking $O(n)$ graph operations. Even a direct pairwise crossing filter costs only $O(n^9)$ elementary operations using length-$n$ indicator vectors. The laminar family has linear size because every internal set has at least two children. All subsequent refinements take polynomial time.
+\end{proof}
+
+\subsection{States, cost and connectivity}
+For a binary node with leaf set $S$, let $I(S)$ consist of IDs with both ends in $S$, and $B(S)=\cut(S)$. A partial assignment gives each ID in $I(S)\cup B(S)$ multiplicity $0,1,2$. Require positive even degree at every vertex of $S$, counting the boundary multiplicities. In the graph on all of $S$ formed by positive \emph{internal} IDs, including isolated vertices, require each component to meet at least one positive boundary ID if $S\ne V$. At $V$ require exactly one component.
+
+A state is a pair $(\mu,\pi)$ consisting of the labelled boundary multiplicities and a partition of the active IDs $\{e:\mu_e>0\}$. Two active IDs are in the same part exactly when their inside endpoints are in the same internal component. Store the minimum
+\[
+ F_S(\mu,\pi)=\min\sum_{e\in I(S)} c_e m_e
+\]
+over partial assignments realizing the state. Missing states have cost $+\infty$. At a singleton use every boundary vector of positive even sum, with one part containing all active IDs, at cost zero.
+
+For a join $S=L\cup R$, set $J=B(L)\cap B(R)$, exactly the IDs from $L$ to $R$. The following rule considers every pair of finite child states.
+\begin{enumerate}
+\item Require equal multiplicities on $J$. The other IDs form the disjoint pieces of $B(S)$ and inherit their multiplicities.
+\item Start with separate copies of the two child partitions. For every positive $e\in J$, unite the two parts containing its two occurrences. Remove all occurrences of $J$ after these unions.
+\item If $S\ne V$, reject when any united part loses all its IDs. Keep the remaining partition otherwise. At $V$ require exactly one united part before removal and retain the empty state.
+\item Minimize the sum of the two child values plus $\sum_{e\in J}c_e\mu_e$ over pairs leading to each resulting state. Record a minimizing pair.
+\end{enumerate}
+
+\begin{lemma}\label{opt}
+The final empty state has cost equal to the minimum weight of a connected spanning even multigraph with multiplicities in $\{0,1,2\}$ on the labelled support.
+\end{lemma}
+\begin{proof}
+The singleton rule realizes exactly the specified partial assignments. Given two realizing child assignments, the equalities on $J$ yield a well-defined union preserving all vertex degrees. The unions of parts give exactly the internal components of $S$, since the only newly internal positive IDs are those crossing between the children. No child component was invisible, by the requirement on active IDs. A lost part would be a closed component with no possible connection to the rest of the graph. The stated acceptance tests are therefore exact. The internal ID sets of the children and $J$ partition $I(S)$, proving the cost update.
+
+Conversely restrict any admissible parent assignment to each child. If a child component had no active child port it would be a component of the parent with no way out, impossible at a proper node and incompatible with spanning connectivity at the final join. The two restrictions therefore appear in the tables and their merge has the correct partition. Replacing either by a cheaper realization of its state preserves that merge. Induction proves the minima and the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{algo}]
+Lemma \ref{width} bounds the number of states per node by $3^6 B_6$, where $B_6=203$ is the sixth Bell number. Each pair can be processed with a constant number of operations on bounded-size partitions. Once the cut lists are available the table calculation uses $O(n)$ arithmetic operations with an absolute constant. For rational costs one may scale by the product of input denominators. Its bit length is at most the sum of their bit lengths, and any finite cost is a sum of at most $4n$ scaled terms. This gives polynomial bit complexity. Fixing the orders of edges, children and tied minima makes all choices deterministic.
+
+By Theorem \ref{dist} and \eqref{budget}, the final minimum in Lemma \ref{opt} is finite and at most $\tfrac43 c\cdot x$. Following the stored pairs recovers the chosen multiplicities. Euler traversal and shortcutting complete the algorithm. The Held--Karp assertion follows by substituting $c\cdot x=\HK(c)$.
+\end{proof}
+
+\section{A 22-vertex instance}\label{instance}
+Use vertices $0,\ldots,21$. Take the cycles $(0,1,\ldots,8)$ and $(9,10,\ldots,21)$ once each and double every edge of the matching $M$ joining $0,\ldots,8$, respectively, to
+\[
+ 13,\ 11,\ 14,\ 9,\ 16,\ 20,\ 18,\ 21,\ 19
+\]
+and containing $\{10,17\},\{12,15\}$. Use cost one on the matching, two on the cycles and three on all other distinct pairs $Z$. Two distinct unit edges cannot meet, which proves the triangle inequality.
+
+The cut enumeration of Lemma \ref{width} finds no cut below four and 35 unoriented tight cuts. For each of the 22 roots the quotient counts are three $K_5$ and eleven doubled triangles. The input and all-root checks are included in \code{instance.txt} and \code{test\_dp.py}. The source example in \cite{source} also gives a direct vertex-subset check. There are 44 labelled IDs but only 33 support pairs.
+
+For any feasible point $y$, the degree equations give $\sum y_e=22$. Thus
+\[
+ c\cdot y=44-y(M)+y(Z)\ge44-11=33.
+\]
+The half-copy point attains this bound. Equality forces every matching coordinate to be one and every off-support coordinate to vanish. The two remaining coordinates at each vertex sum to one. Both cycles are odd, forcing all their entries to equal $1/2$. Hence the optimum is unique. It fails the all-cycle criterion for every root, and $33>22+8$ excludes the sparse-support hypothesis even after optimizing over the choice of optimum.
+
+For root zero the algorithm returns the following tour, split across two lines for readability.
+\[
+ \begin{gathered}
+ 0,1,11,10,17,18,6,7,21,9,3,2,\\
+ 14,13,12,15,16,4,5,20,19,8,0 .
+ \end{gathered}
+\]
+It costs 34. Every tour has integral cost and none can cost 33, because its incidence vector would be the unique, fractional LP optimum. Thus the tour is optimal for this example. This separation of hypotheses gives no lower bound near four thirds.
+
+\section{Verification and limits}
+\paragraph{Computational interface.}
+The accompanying \code{support\_dp.py} accepts a list of endpoint pairs
+with repeated entries for parallel IDs. The ID is its zero-based list
+position. Supply the matrix on the complete vertex set using integers
+or exact fractions. The routine \code{solve(n, edges, cost, root)}
+checks the metric, degree and cut assumptions and rejects unsupported
+quotients. The returned data include the ID multiplicities, an Euler walk,
+the shortcut tour and the two costs. The file \code{tour.json} gives the
+full output for root zero. A client with an LP solution must first convert
+each coordinate to its exact number of copies. A floating-point value near
+a half-integer does not certify that condition.
+
+\paragraph{Formal and finite checks.}
+The original 65 Lean modules in \cite{source} establish Theorem \ref{dist} and the existential tour and optimal-point inequalities. In \code{MixedTheorem.lean} these endpoints are \code{mixed\_spanning\_even}, \code{mixed\_four\_thirds\_halfCopy} and \code{mixed\_four\_thirds\_heldKarp}. We use $n\ge3$ for the conventional LP interpretation.
+
+The width proof, deterministic algorithm and implementation are additions to this paper. These additions have a mathematical proof here and Python regression tests, with no claim of Lean certification for them. Running \code{python3 check\_k5.py} checks the finite table. Running \code{python3 support\_dp.py} emits the witness solution in JSON. The test script checks all 22 roots and compares the optimum with exhaustive multiplicity search on 16 small input cases including rational and zero costs. These computations test the implementation. The general time and correctness arguments are in Section \ref{extraction}. No conclusion for unrestricted metric TSP or priority over all special classes is claimed.
+
+\paragraph{Provenance.}
+This preprint develops the AIMath Project note \cite{source} under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, adding the constructive extraction and its tests. Research direction and oversight by \href{https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/README.md}{Nashimiruku}. AI tools assisted proof development, formalization, verification, code and writing. The preprint has not received external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{JKW} B. Jin, N. Klein and D. P. Williamson.
+\href{https://doi.org/10.1007/s10107-025-02193-5}{A 4/3-approximation algorithm for half-integral cycle cut instances of the TSP}. \emph{Mathematical Programming}, 2025. \href{https://arxiv.org/abs/2211.04639}{Preprint}.
+\bibitem{G} A. Gupta, E. Lee, J. Li, M. Mucha, H. Newman and S. Sarkar.
+\href{https://doi.org/10.1007/s10107-024-02065-4}{Matroid-based TSP rounding for half-integral solutions}. \emph{Mathematical Programming} 206 (2024), 541--576.
+\bibitem{V} T. Villa, E. Vercesi, J. Barta and M. Mastrolilli.
+\href{https://optimization-online.org/?p=36472}{The integrality gap of the traveling salesman problem is 4/3 if the LP solution has at most $n+8$ non-zero components}. Optimization Online, August 2026 revision.
+\bibitem{Le} H. Le.
+\href{https://arxiv.org/abs/1804.01588}{A PTAS for subset TSP in minor-free graphs}. arXiv:1804.01588, 2018.
+\bibitem{source} AIMath Project.
+\href{https://github.com/51mns/TSP-Mixed-Hierarchy/tree/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e}{A four-thirds tour bound for mixed doubled-cycle and $K_5$ critical hierarchies}. Note, certificate data, witness and formal sources, snapshot \code{55c7ad5}, 2026.
+\end{thebibliography}
+\end{document}
